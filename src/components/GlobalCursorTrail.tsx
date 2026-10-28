@@ -21,6 +21,7 @@ export const GlobalCursorTrail: React.FC = () => {
   useEffect(() => {
     // Only run on devices with fine pointer (mouse / trackpad)
     if (typeof window === 'undefined') return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
 
     const handleMouseMove = (e: MouseEvent) => {
       const now = Date.now();

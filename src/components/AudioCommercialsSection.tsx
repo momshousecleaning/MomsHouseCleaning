@@ -166,15 +166,17 @@ export const AudioCommercialsSection: React.FC = () => {
             delay="0.3s"
             isInView={isInView}
           />
-          <AudioCard
-            id="audio-card-3"
-            title="Mom's House Cleaning Specials"
-            subtitle="Promotional Feature"
-            duration="0:30"
-            audioSrc="https://res.cloudinary.com/jbblynim/video/upload/v1788279814/moms3_yigrjy.mp3"
-            delay="0.4s"
-            isInView={isInView}
-          />
+          <div className="sm:col-span-2">
+            <AudioCard
+              id="audio-card-3"
+              title="Mom's House Cleaning Specials"
+              subtitle="Promotional Feature"
+              duration="0:30"
+              audioSrc="https://res.cloudinary.com/jbblynim/video/upload/v1788279814/moms3_yigrjy.mp3"
+              delay="0.4s"
+              isInView={isInView}
+            />
+          </div>
         </div>
       </div>
     </section>

@@ -99,32 +99,35 @@ export const Navbar: React.FC<NavbarProps> = ({
         </a>
       </div>
 
-      <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 h-20 flex items-center justify-between">
+      <div className="w-full px-4 sm:px-8 md:px-12 lg:px-16 h-20 sm:h-22 md:h-24 flex items-center justify-between">
         {/* LEFT SIDE (LOGO) */}
-        <button
+        <a
           id="navbar-brand-logo"
-          onClick={() => handleLinkClick('/')}
-          className="flex items-baseline gap-1.5 cursor-pointer text-left focus-visible:ring-2 focus-visible:ring-[#051A24] focus-visible:outline-none rounded-lg p-1 group select-none shrink-0 whitespace-nowrap"
+          href="/"
+          onClick={(e) => { e.preventDefault(); handleLinkClick('/'); }}
+          className="flex items-center cursor-pointer text-left focus-visible:ring-2 focus-visible:ring-[#051A24] focus-visible:outline-none rounded-lg p-0.5 group select-none shrink-0 whitespace-nowrap no-underline"
           aria-label="Mom's House Cleaning - Back to Home"
         >
-          <span className="font-heading text-2xl md:text-2xl text-[#051A24] font-semibold tracking-tight">
-            Mom's
-          </span>
-          <span className="font-body text-base md:text-lg text-[#051A24]/90 font-medium tracking-tight">
-            House Cleaning
-          </span>
-        </button>
+          <img
+            src="/momshousecleaning_logo.webp"
+            alt="Mom's House Cleaning San Antonio logo"
+            width="240"
+            height="96"
+            className="h-16 sm:h-18 md:h-20 w-auto max-w-[220px] sm:max-w-[260px] md:max-w-[300px] object-contain mix-blend-multiply hover:opacity-90 transition-all"
+          />
+        </a>
 
         {/* RIGHT SIDE (DESKTOP LINKS) */}
         <div className="hidden md:flex items-center flex-nowrap shrink-0 gap-3 md:gap-4 lg:gap-6 xl:gap-8">
           {navLinks.map((link) => {
             const active = isActive(link.href);
             return (
-              <button
+              <a
                 key={link.href}
                 id={`nav-link-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
-                onClick={() => handleLinkClick(link.href)}
-                className={`relative py-1 whitespace-nowrap text-xs md:text-sm lg:text-base font-medium transition-all duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#051A24] focus-visible:outline-none rounded-md px-1 ${
+                href={link.href}
+                onClick={(e) => { e.preventDefault(); handleLinkClick(link.href); }}
+                className={`relative py-1 whitespace-nowrap text-xs md:text-sm lg:text-base font-medium transition-all duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#051A24] focus-visible:outline-none rounded-md px-1 no-underline ${
                   active
                     ? 'text-[#051A24] opacity-100 font-semibold'
                     : 'text-[#051A24] opacity-70 hover:opacity-100 hover:text-[#051A24]'
@@ -134,7 +137,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {active && (
                   <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#051A24] rounded-full" />
                 )}
-              </button>
+              </a>
             );
           })}
         </div>
@@ -182,12 +185,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               const active = isActive(link.href);
               const IconComp = link.icon;
               return (
-                <button
+                <a
                   key={link.href}
                   id={`mobile-nav-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
-                  type="button"
-                  onClick={() => handleLinkClick(link.href)}
-                  className={`min-h-[52px] text-left py-3.5 px-4 rounded-2xl text-base sm:text-lg font-medium transition-all duration-200 cursor-pointer flex items-center justify-between active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#051A24] focus-visible:outline-none ${
+                  href={link.href}
+                  onClick={(e) => { e.preventDefault(); handleLinkClick(link.href); }}
+                  className={`min-h-[52px] text-left py-3.5 px-4 rounded-2xl text-base sm:text-lg font-medium transition-all duration-200 cursor-pointer flex items-center justify-between active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[#051A24] focus-visible:outline-none no-underline ${
                     active
                       ? 'bg-[#051A24] text-white font-semibold shadow-md'
                       : 'text-[#051A24] bg-white/80 hover:bg-white border border-slate-200/70 shadow-sm'
@@ -208,7 +211,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   ) : (
                     <span className="text-xs font-mono text-slate-400">→</span>
                   )}
-                </button>
+                </a>
               );
             })}
           </div>

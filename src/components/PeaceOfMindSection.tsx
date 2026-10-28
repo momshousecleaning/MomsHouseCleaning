@@ -133,7 +133,7 @@ export const PeaceOfMindSection: React.FC = () => {
           <div
             id="awards-list-container"
             style={{ animationDelay: '0.4s' }}
-            className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 ${
+            className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5 ${
               isInView ? 'animate-fade-in-up' : 'opacity-0'
             }`}
           >
@@ -183,7 +183,7 @@ export const PeaceOfMindSection: React.FC = () => {
             {/* Card 5: Nextdoor 2026 Award Card */}
             <div
               id="award-card-nextdoor-2026"
-              className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between relative"
+              className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between relative sm:col-span-2 lg:col-span-1"
             >
               {/* Badge Pill (Top Right) */}
               <span className="absolute top-4 right-4 text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-100">

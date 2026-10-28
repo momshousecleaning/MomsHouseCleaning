@@ -43,9 +43,15 @@ export const Footer: React.FC<FooterProps> = ({
             id="footer-nap"
             className="not-italic text-sm text-[#051A24]/85 flex flex-col gap-1 font-normal"
           >
-            <span className="font-heading font-semibold text-base text-[#051A24]">
-              Mom's House Cleaning
-            </span>
+            <a href="/" className="inline-block mb-1 group">
+              <img
+                src="/momshousecleaning_logo.webp"
+                alt="Mom's House Cleaning San Antonio logo"
+                width="180"
+                height="70"
+                className="h-14 w-auto object-contain mix-blend-multiply group-hover:opacity-90 transition-opacity"
+              />
+            </a>
             <span className="text-xs font-mono uppercase tracking-wider text-[#273C46]/80">
               San Antonio, TX • Since 1999
             </span>
@@ -55,6 +61,13 @@ export const Footer: React.FC<FooterProps> = ({
               className="text-[#051A24] hover:text-blue-700 font-semibold font-mono text-sm underline underline-offset-4 transition-colors inline-block mt-0.5"
             >
               (210) 380-8066
+            </a>
+            <a
+              id="footer-email-link"
+              href="mailto:info@momshousecleaning.com"
+              className="text-[#051A24]/75 hover:text-emerald-700 font-mono text-xs underline underline-offset-4 transition-colors inline-block"
+            >
+              info@momshousecleaning.com
             </a>
           </address>
         </div>
@@ -67,51 +80,58 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Column 1 */}
           <div id="footer-col-1" className="flex flex-col gap-3">
-            <button
-              onClick={onOpenServices}
-              className="text-left text-base text-[#051A24] hover:opacity-70 transition-opacity font-normal cursor-pointer"
+            <a
+              href="/our-services/"
+              onClick={(e) => { e.preventDefault(); onOpenServices(); }}
+              className="text-left text-base text-[#051A24] hover:opacity-70 transition-opacity font-normal cursor-pointer no-underline"
             >
               Our Services
-            </button>
-            <button
-              onClick={onOpenAbout}
-              className="text-left text-base text-[#051A24] hover:opacity-70 transition-opacity font-normal cursor-pointer"
+            </a>
+            <a
+              href="/about/"
+              onClick={(e) => { e.preventDefault(); onOpenAbout(); }}
+              className="text-left text-base text-[#051A24] hover:opacity-70 transition-opacity font-normal cursor-pointer no-underline"
             >
               About Us
-            </button>
-            <button
-              onClick={onOpenTestimonials}
-              className="text-left text-base text-[#051A24] hover:opacity-70 transition-opacity font-normal cursor-pointer"
+            </a>
+            <a
+              href="/testimonials/"
+              onClick={(e) => { e.preventDefault(); onOpenTestimonials(); }}
+              className="text-left text-base text-[#051A24] hover:opacity-70 transition-opacity font-normal cursor-pointer no-underline"
             >
               Testimonials
-            </button>
+            </a>
           </div>
 
           {/* Column 2 */}
           <div id="footer-col-2" className="flex flex-col gap-3">
-            <button
-              onClick={onOpenPayment}
-              className="text-left text-base text-[#051A24] hover:opacity-70 transition-opacity font-normal cursor-pointer"
+            <a
+              href="/payment/"
+              onClick={(e) => { e.preventDefault(); onOpenPayment(); }}
+              className="text-left text-base text-[#051A24] hover:opacity-70 transition-opacity font-normal cursor-pointer no-underline"
             >
               Payment Options
-            </button>
-            <button
-              onClick={onOpenContact}
-              className="text-left text-base text-[#051A24] hover:opacity-70 transition-opacity font-normal cursor-pointer"
+            </a>
+            <a
+              href="/contact-us/"
+              onClick={(e) => { e.preventDefault(); onOpenContact(); }}
+              className="text-left text-base text-[#051A24] hover:opacity-70 transition-opacity font-normal cursor-pointer no-underline"
             >
               Contact Us
-            </button>
-            <button
-              onClick={() => {
+            </a>
+            <a
+              href="/#faq"
+              onClick={(e) => {
+                e.preventDefault();
                 const el = document.getElementById('faq-section');
                 if (el) {
                   el.scrollIntoView({ behavior: 'smooth' });
                 }
               }}
-              className="text-left text-base text-[#051A24] hover:opacity-70 transition-opacity font-normal cursor-pointer"
+              className="text-left text-base text-[#051A24] hover:opacity-70 transition-opacity font-normal cursor-pointer no-underline"
             >
               FAQs
-            </button>
+            </a>
           </div>
 
           {/* Column 3: Local Focus Services (SEO Silo Links) */}

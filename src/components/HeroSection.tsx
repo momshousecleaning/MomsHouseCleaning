@@ -74,17 +74,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             />
           </div>
 
-          {/* TASK 3: MOBILE ALIGNMENT FALLBACK (Narrow 375px screens: Centered Pill) */}
-          <div className="sm:hidden flex items-center justify-center gap-2 mb-2">
+          {/* TASK 3: MOBILE ALIGNMENT FALLBACK (Compact, high-converting pill above headline) */}
+          <div className="sm:hidden inline-flex items-center gap-2 mb-3 bg-black/40 backdrop-blur-md border border-white/20 pl-1.5 pr-3 py-1 rounded-full shadow-lg">
             <img
               src="/awards2026.png"
               alt="2026 Nextdoor Fave Winner - Mom's House Cleaning San Antonio"
-              width={100}
-              height={100}
-              className="w-[100px] h-[100px] object-contain transform -rotate-6 drop-shadow-lg shrink-0"
-              style={{ width: '100px', height: '100px' }}
+              width={36}
+              height={36}
+              className="w-9 h-9 object-contain drop-shadow shrink-0"
             />
-            <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-300 bg-emerald-950/80 border border-emerald-500/40 px-2.5 py-1 rounded-full font-bold">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-bold">
               2026 Nextdoor Fave Winner
             </span>
           </div>
@@ -125,14 +124,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <button
             id="hero-btn-estimate"
             onClick={onOpenEstimate}
-            className="w-full sm:w-auto bg-white text-[#051A24] rounded-full px-4 py-2.5 text-sm md:px-8 md:py-4 md:text-xl font-bold shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:scale-105 transition-transform cursor-pointer select-none whitespace-nowrap text-center active:scale-[0.98]"
+            className="w-full sm:w-auto bg-white text-[#051A24] rounded-full px-6 py-3.5 text-base md:px-8 md:py-4 md:text-xl font-bold shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:scale-105 transition-transform cursor-pointer select-none whitespace-nowrap text-center active:scale-[0.98]"
           >
             Get Your Free Estimate
           </button>
           <button
             id="hero-btn-services"
             onClick={onScrollToServices}
-            className="w-full sm:w-auto bg-white/10 backdrop-blur-md border border-white/30 text-white rounded-full px-4 py-2.5 text-sm md:px-8 md:py-4 md:text-xl font-semibold hover:bg-white/20 transition-all cursor-pointer select-none whitespace-nowrap text-center active:scale-[0.98]"
+            className="w-full sm:w-auto bg-white/10 backdrop-blur-md border border-white/30 text-white rounded-full px-6 py-3.5 text-base md:px-8 md:py-4 md:text-xl font-semibold hover:bg-white/20 transition-all cursor-pointer select-none whitespace-nowrap text-center active:scale-[0.98]"
           >
             View Our Services
           </button>

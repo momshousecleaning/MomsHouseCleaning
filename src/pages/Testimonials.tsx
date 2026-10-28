@@ -43,7 +43,7 @@ export const TESTIMONIALS_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'HomeAndConstructionBusiness',
   'name': "Mom's House Cleaning",
-  'image': 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=80',
+  'image': 'https://www.momshousecleaning.com/momshousecleaning_logo.webp',
   'telephone': '+12103808066',
   'address': {
     '@type': 'PostalAddress',

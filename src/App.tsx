@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { HelmetProvider, Helmet } from 'react-helmet-async';
 import Lenis from '@studio-freight/lenis';
 import { GlobalCursorTrail } from './components/GlobalCursorTrail';
@@ -25,12 +25,14 @@ import { BottomNav } from './components/BottomNav';
 import { EstimateModal } from './components/EstimateModal';
 import { ChecklistModal } from './components/ChecklistModal';
 import { InfoModal } from './components/InfoModal';
-import { Services } from './pages/Services';
-import { Contact } from './pages/Contact';
-import { About } from './pages/About';
-import { Testimonials } from './pages/Testimonials';
-import { PaymentOptions } from './pages/PaymentOptions';
-import ServiceLandingPage from './components/ServiceLandingPage';
+
+// Code-split page routes — each loads its own JS bundle on demand
+const Services = React.lazy(() => import('./pages/Services').then(m => ({ default: m.Services })));
+const Contact = React.lazy(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
+const About = React.lazy(() => import('./pages/About').then(m => ({ default: m.About })));
+const Testimonials = React.lazy(() => import('./pages/Testimonials').then(m => ({ default: m.Testimonials })));
+const PaymentOptions = React.lazy(() => import('./pages/PaymentOptions').then(m => ({ default: m.PaymentOptions })));
+const ServiceLandingPage = React.lazy(() => import('./components/ServiceLandingPage'));
 
 const LANDING_SLUG_MAP: Record<string, string> = {
   'deep-kitchen-cleaning-san-antonio': 'deep-kitchen',
@@ -278,7 +280,8 @@ export default function App() {
         />
 
         {/* Main Content Area with responsive top offset for fixed navbar & multi-line mobile announcement bar */}
-        <div className="w-full pt-[136px] sm:pt-[124px] md:pt-[116px] flex flex-col items-center">
+        <div className="w-full pt-[140px] sm:pt-[136px] md:pt-[136px] flex flex-col items-center">
+          <Suspense fallback={<div className="w-full min-h-[60vh] flex items-center justify-center"><div className="animate-pulse text-[#051A24]/40 font-heading text-lg">Loading...</div></div>}>
           {currentRoute === 'services' ? (
             <Services
               onNavigateHome={() => navigateTo('home')}
@@ -372,44 +375,51 @@ export default function App() {
                 />
               </Helmet>
 
-              {/* 1. HERO SECTION */}
-            <HeroSection
-              onOpenEstimate={() => handleOpenEstimate('Initial Cleaning')}
-              onScrollToServices={() => navigateTo('services')}
-            />
+              {/* 1. HERO SECTION — Value Proposition & Primary CTAs */}
+              <HeroSection
+                onOpenEstimate={() => handleOpenEstimate('Initial Cleaning')}
+                onScrollToServices={() => {
+                  const el = document.getElementById('services-pricing-section');
+                  if (el) {
+                    el.scrollIntoView({ behavior: 'smooth' });
+                  } else {
+                    navigateTo('services');
+                  }
+                }}
+              />
 
-            {/* 2. AUDIO COMMERCIALS SECTION */}
-            <AudioCommercialsSection />
+              {/* 2. CORE SERVICES & PLANS — What We Clean & Pricing Tiers */}
+              <PricingSection
+                onOpenEstimate={handleOpenEstimate}
+                onOpenChecklist={() => navigateTo('services')}
+              />
 
-            {/* 3. INFINITE MARQUEE */}
-            <MarqueeSection />
+              {/* 3. REAL LOCAL WORK PORTFOLIO — Authentic Job Transformations */}
+              <ProjectsSection />
 
-            {/* 4. TESTIMONIAL QUOTE SECTION (with Parallax Image) */}
-            <TestimonialSection />
+              {/* 4. TRUST, CREDENTIALS & AWARDS — Licensed, Bonded, Insured & Recognized Honors */}
+              <PeaceOfMindSection />
 
-            {/* 5. SERVICES / TIERS SECTION */}
-            <PricingSection
-              onOpenEstimate={handleOpenEstimate}
-              onOpenChecklist={() => navigateTo('services')}
-            />
+              {/* 5. GUARANTEE & SPECIAL DISCOUNTS — 24-Hour Redo Policy & Senior/Military Savings */}
+              <GuaranteeDiscountSection onOpenEstimate={handleOpenEstimate} />
 
-            {/* 6. TRUST & PEACE OF MIND / AWARDS */}
-            <PeaceOfMindSection />
+              {/* 6. TESTIMONIAL QUOTE & RECOGNITION — Integrity Foundation & Feedback */}
+              <TestimonialSection />
 
-            {/* 7. GUARANTEE & SPECIAL DISCOUNT (DUAL CARD UI) */}
-            <GuaranteeDiscountSection onOpenEstimate={handleOpenEstimate} />
+              {/* 7. INFINITE SHOWCASE GALLERY — Continuous Stream of Sparkling Homes */}
+              <MarqueeSection />
 
-            {/* 8. SPECIALTY PROJECTS & GREEN CLEANING SECTION */}
-            <ProjectsSection />
+              {/* 8. CREW IN ACTION & DIRECT SMS — Live Video Reels & Mobile Text Action */}
+              <PartnerSection />
 
-            {/* 10. PARTNER / CONTACT SECTION */}
-            <PartnerSection />
+              {/* 9. RADIO ARCHIVES & LOCAL HERITAGE — 25+ Years of San Antonio History */}
+              <AudioCommercialsSection />
 
-            {/* 11. PAYMENT METHODS & TERMS STRIP */}
-            <PaymentTermsStrip />
+              {/* 10. PAYMENT METHODS & TERMS STRIP — Transparent Payment Options */}
+              <PaymentTermsStrip />
 
-            {/* 12. FAQ ACCORDION SECTION */}
-            <FaqSection onOpenEstimate={() => handleOpenEstimate('General Inquiries')} />
+              {/* 11. FAQ ACCORDION SECTION — Pre-Booking Answers */}
+              <FaqSection onOpenEstimate={() => handleOpenEstimate('General Inquiries')} />
 
             {/* 13. FOOTER */}
             <Footer
@@ -426,10 +436,14 @@ export default function App() {
             <CopyrightBar />
 
             {/* 14. FIXED BOTTOM NAV */}
-            <BottomNav onCallOrText={handleCallOrText} />
+            <BottomNav 
+              onCallOrText={handleCallOrText} 
+              onOpenEstimate={() => handleOpenEstimate('General Inquiries')} 
+            />
           </>
         )}
-      </div>
+          </Suspense>
+        </div>
 
       {/* Modals & Dialogs (Global) */}
       <EstimateModal

@@ -1,31 +1,11 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   RealisticSparklesIcon,
-  RealisticDropletsIcon,
-  RealisticStarIcon,
-  RealisticSunMediumIcon,
-  RealisticCheckCircle2Icon,
   RealisticPlayIcon,
   RealisticPauseIcon,
   RealisticVolume2Icon,
 } from './RealisticIcons';
 import { useInViewAnimation } from '../hooks/useInViewAnimation';
-
-interface FloatingTrailItem {
-  id: number;
-  x: number;
-  y: number;
-  rotation: number;
-  type: number;
-}
-
-const TRAIL_ICONS = [
-  { icon: RealisticSparklesIcon, bg: 'bg-amber-50 border-amber-200', text: 'Spotless' },
-  { icon: RealisticDropletsIcon, bg: 'bg-sky-50 border-sky-200', text: 'Fresh' },
-  { icon: RealisticStarIcon, bg: 'bg-emerald-50 border-emerald-200', text: '5-Star Clean' },
-  { icon: RealisticSunMediumIcon, bg: 'bg-orange-50 border-orange-200', text: 'Sanitized' },
-  { icon: RealisticCheckCircle2Icon, bg: 'bg-blue-50 border-blue-200', text: 'Bonded & Insured' },
-];
 
 interface VerticalVideoItem {
   id: string;
@@ -163,41 +143,6 @@ const VerticalVideoCard: React.FC<VerticalVideoCardProps> = ({ video, index }) =
 
 export const PartnerSection: React.FC = () => {
   const { ref: sectionRef, isInView } = useInViewAnimation(0.1);
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const [trailItems, setTrailItems] = useState<FloatingTrailItem[]>([]);
-  const lastSpawnTime = useRef<number>(0);
-  const idCounter = useRef<number>(0);
-
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    const now = Date.now();
-    // Minimum 80ms between spawns
-    if (now - lastSpawnTime.current < 80) return;
-    lastSpawnTime.current = now;
-
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    const randomRotation = Math.floor(Math.random() * 21) - 10; // -10 to +10 deg
-    const randomType = Math.floor(Math.random() * TRAIL_ICONS.length);
-    const newId = ++idCounter.current;
-
-    const newItem: FloatingTrailItem = {
-      id: newId,
-      x,
-      y,
-      rotation: randomRotation,
-      type: randomType,
-    };
-
-    setTrailItems((prev) => [...prev.slice(-15), newItem]);
-
-    // Clean up after 1000ms
-    setTimeout(() => {
-      setTrailItems((prev) => prev.filter((item) => item.id !== newId));
-    }, 1000);
-  }, []);
 
   const handleTextAction = () => {
     window.open('sms:2103808066?body=Hi%20Mom%27s%20House%20Cleaning,%20I%20would%20like%20to%20get%20a%20free%20estimate!', '_self');
@@ -210,38 +155,11 @@ export const PartnerSection: React.FC = () => {
       className="w-full py-8 px-4 md:py-24 md:px-12"
     >
       <div
-        ref={containerRef}
         id="partner-cta-container"
-        onMouseMove={handleMouseMove}
         className={`w-full px-4 sm:px-8 md:px-12 lg:px-16 mx-auto py-8 sm:py-16 md:py-20 rounded-[24px] sm:rounded-[36px] md:rounded-[40px] bg-[#051A24] text-white border border-[#051A24]/30 shadow-[0_20px_50px_rgba(5,26,36,0.3)] relative overflow-hidden flex flex-col items-center justify-center text-center transition-all duration-700 ${
           isInView ? 'animate-fade-in-up' : 'opacity-0'
         }`}
       >
-        {/* Floating cursor trail elements */}
-        {trailItems.map((item) => {
-          const config = TRAIL_ICONS[item.type];
-          const IconComp = config.icon;
-
-          return (
-            <div
-              key={item.id}
-              style={{
-                left: `${item.x}px`,
-                top: `${item.y}px`,
-                transform: `translate(-50%, -50%) rotate(${item.rotation}deg)`,
-                animation: 'trailFadeOut 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-              }}
-              className="absolute pointer-events-none z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full shadow-md border text-xs font-medium backdrop-blur-sm bg-white/95 text-[#051A24]"
-            >
-              <span className={`inline-flex ${config.bg} p-1 rounded-full border`}>
-                <IconComp className="w-4 h-4" />
-              </span>
-              <span className="text-[#051A24] font-mono text-[11px] font-semibold tracking-tight">
-                {config.text}
-              </span>
-            </div>
-          );
-        })}
 
         {/* Section Header */}
         <div className="flex items-center gap-2 mb-3">

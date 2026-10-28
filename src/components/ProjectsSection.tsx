@@ -2,8 +2,16 @@ import React from 'react';
 import { RealisticSparklesIcon, RealisticCalendarIcon } from './RealisticIcons';
 import { useInViewAnimation } from '../hooks/useInViewAnimation';
 
+import sinkBasinImg from '../images/polished-stainless-kitchen-sink-basin-san-antonio.webp';
+import livingRoomImg from '../images/immaculate-living-sitting-room-cleaning-bexar-county.webp';
+import ovenDegreaseImg from '../images/commercial-deep-cleaned-oven-interior-degreasing-san-antonio.webp';
+import sparklingBathImg from '../images/sparkling-sanitized-residential-restroom-san-antonio.webp';
+import hardwoodStairsImg from '../images/vacuumed-hardwood-staircase-cleaning-san-antonio.webp';
+import kitchenApplianceImg from '../images/san-antonio-kitchen-appliance-refrigerator-stovetop-cleaning.webp';
+
 interface ProjectItemData {
   id: string;
+  category: string;
   title: string;
   description: string;
   image: string;
@@ -13,51 +21,51 @@ interface ProjectItemData {
 const PROJECTS: ProjectItemData[] = [
   {
     id: 'project-kitchen-deep-clean',
-    title: 'Kitchen Sanitization & Detail Deep Clean',
-    description: 'Pristine countertops, degreased range hoods, and sanitized sink fixtures.',
-    image:
-      'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1400&q=80',
-    alt: 'Pristine modern kitchen countertop and sink deep cleaned in San Antonio',
+    category: 'Kitchen Deep Clean',
+    title: 'Kitchen Sanitization & Detail Clean',
+    description: 'Pristine countertops, degreased range hoods, and polished stainless sink basin.',
+    image: sinkBasinImg,
+    alt: 'Spotless polished stainless kitchen sink and chrome fixture descaled in San Antonio home',
   },
   {
     id: 'project-living-room',
-    title: 'Living Room Detail Staging & Housekeeping',
+    category: 'Living Area Upkeep',
+    title: 'Living Room Staging & Housekeeping',
     description: 'Comprehensive dusting, baseboard detailing, and vacuumed luxury upholstery.',
-    image:
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80',
-    alt: 'Spotless residential living room detail cleaning and staging',
+    image: livingRoomImg,
+    alt: 'Immaculate residential living room and sitting area cleaned in Bexar County',
   },
   {
-    id: 'project-carpet-extraction',
-    title: 'High-Powered Carpet Fiber Extraction',
-    description: 'Deep heat steam cleaning removing stubborn stains, pet dander, and odors.',
-    image:
-      'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1400&q=80',
-    alt: 'Professional high-powered carpet cleaning and fiber extraction in San Antonio TX',
+    id: 'project-oven-degreasing',
+    category: 'Appliance Restoration',
+    title: 'Commercial Oven & Range Degreasing',
+    description: 'High-temperature carbonized grease extraction and non-toxic interior shine.',
+    image: ovenDegreaseImg,
+    alt: 'Commercial deep cleaned oven interior with baked-on grease completely eradicated in San Antonio',
   },
   {
     id: 'project-bathroom-turnover',
-    title: 'Move-Out Bathroom Detailing & Sanitization',
+    category: 'Sanitization & Bath',
+    title: 'Bathroom Detailing & Sanitization',
     description: 'Hospital-grade sanitization of glass enclosures, grout, tile, and vanities.',
-    image:
-      'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1400&q=80',
-    alt: 'Meticulous move-out bathroom sanitization and fixture detailing',
+    image: sparklingBathImg,
+    alt: 'Sparkling sanitized residential restroom and polished countertops in San Antonio home',
   },
   {
     id: 'project-floor-polishing',
-    title: 'Hard Surface Floor Scrubbing & Polishing',
-    description: 'Restorative tile and hardwood scrubbing revealing high-gloss natural warmth.',
-    image:
-      'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1400&q=80',
-    alt: 'Immaculate hard surface floor scrubbing and polishing service',
+    category: 'Floors & Trim',
+    title: 'Staircase & Floor Care',
+    description: 'Detailed vacuuming, hand-wiped detailing for stairways, finished with a resilient, high-gloss floor protection that resists daily wear.',
+    image: hardwoodStairsImg,
+    alt: 'Vacuumed hardwood staircase and hand-scrubbed trim detail in San Antonio residence',
   },
   {
-    id: 'project-lawn-edging',
-    title: 'Residential Lawn Mowing & Curb Edging',
-    description: 'Crisp perimeter edging, precise grass trimming, and complete leaf clearing.',
-    image:
-      'https://images.unsplash.com/photo-1558904541-efa8c4a08931?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Well-manicured residential lawn mowing and curb edging in San Antonio',
+    id: 'project-appliance-care',
+    category: 'Kitchen Appliances',
+    title: 'Appliance Exterior & Stovetop Care',
+    description: 'Burner grate soaking, stainless buffing, and streak-free refrigerator detailing.',
+    image: kitchenApplianceImg,
+    alt: 'Spotless kitchen appliance refrigerator and stovetop deep cleaning in San Antonio',
   },
 ];
 
@@ -65,50 +73,56 @@ const ProjectCard: React.FC<{ item: ProjectItemData; index: number }> = ({
   item,
   index,
 }) => {
-  const { ref, isInView } = useInViewAnimation(0.15);
+  const { ref, isInView } = useInViewAnimation(0.1);
 
   return (
     <div
       id={`project-item-${item.id}`}
       ref={ref}
-      className={`w-full flex flex-col ${
+      className={`bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group ${
         isInView ? 'animate-fade-in-up' : 'opacity-0'
       }`}
-      style={{ animationDelay: `${index * 0.15}s` }}
+      style={{ animationDelay: `${index * 0.1}s` }}
     >
-      {/* Offset text block */}
-      <div className="ml-2 sm:ml-12 md:ml-28 mb-3 md:mb-6 max-w-xl">
+      <div>
+        {/* Full square photo container: aspect-square matches the 800x800 native ratio so ZERO zoom or cropping occurs */}
+        <div className="w-full aspect-square overflow-hidden rounded-2xl bg-slate-100 border border-slate-200/70 relative mb-4 flex items-center justify-center">
+          <img
+            id={`project-img-${item.id}`}
+            src={item.image}
+            alt={item.alt}
+            width={800}
+            height={800}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover rounded-2xl transition-transform duration-500 group-hover:scale-[1.02]"
+          />
+          <span className="absolute top-3 left-3 bg-black/60 backdrop-blur-md text-white font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-white/20">
+            {item.category}
+          </span>
+        </div>
+
+        {/* Text Block */}
         <h3
           id={`project-title-${item.id}`}
-          className="font-heading text-xl sm:text-2xl md:text-3xl font-semibold text-slate-900 tracking-tight mb-2"
+          className="font-heading text-lg sm:text-xl font-semibold text-slate-900 tracking-tight mb-2"
         >
           {item.title}
         </h3>
         <p
           id={`project-desc-${item.id}`}
-          className="text-base md:text-lg text-slate-800 leading-relaxed font-normal"
+          className="text-sm text-slate-600 leading-relaxed font-normal"
         >
           {item.description}
         </p>
       </div>
 
-      {/* Full-width image below */}
-      <div className="w-full overflow-hidden rounded-2xl md:rounded-3xl shadow-sm border border-slate-200/80 group">
-        <img
-          id={`project-img-${item.id}`}
-          src={item.image}
-          alt={item.alt}
-          width={1200}
-          height={600}
-          loading="lazy"
-          decoding="async"
-          referrerPolicy="no-referrer"
-          onError={(e) => {
-            e.currentTarget.src =
-              'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=80';
-          }}
-          className="w-full h-[240px] sm:h-[340px] md:h-[480px] object-cover rounded-2xl md:rounded-3xl transition-transform duration-700 md:group-hover:scale-[1.02]"
-        />
+      <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-emerald-700 font-medium">
+        <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">Verified Work</span>
+        <span className="inline-flex items-center gap-1">
+          <RealisticSparklesIcon className="w-3.5 h-3.5" />
+          San Antonio, TX
+        </span>
       </div>
     </div>
   );
@@ -127,30 +141,31 @@ export const ProjectsSection: React.FC = () => {
       <div
         ref={summaryRef}
         style={{ animationDelay: '0.1s' }}
-        className={`w-full mb-8 md:mb-16 rounded-2xl md:rounded-3xl bg-white border border-slate-200/80 p-6 md:p-8 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-6 ${
+        className={`w-full mb-8 md:mb-14 rounded-2xl md:rounded-3xl bg-white border border-slate-200/80 p-6 md:p-8 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-6 ${
           summaryInView ? 'animate-fade-in-up' : 'opacity-0'
         }`}
       >
         <div className="max-w-2xl">
           <div className="flex items-center gap-2 mb-2 font-mono text-xs uppercase tracking-widest text-slate-600 font-semibold">
             <RealisticCalendarIcon className="w-4 h-4" />
-            <span>Service Flexibility</span>
+            <span>Real Local Portfolio</span>
           </div>
           <h2 className="font-heading text-xl sm:text-2xl md:text-4xl font-semibold text-slate-900 tracking-tight mb-2 md:mb-3">
-            Custom Scheduled Housekeeping
+            Real Work from San Antonio Homes
           </h2>
           <p className="text-base md:text-lg text-slate-800 leading-relaxed font-normal">
-            Flexible housekeeping tailored to your personal schedule and preferences.
+            Take a look at authentic results delivered by our background-checked, 100% W-2 cleaning specialists.
           </p>
         </div>
 
         <div className="shrink-0 flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 border border-slate-200 text-xs font-mono font-medium text-slate-900 shadow-sm">
-          <RealisticSparklesIcon className="w-4 h-4" />
-          <span>Flexible Scheduling</span>
+          <RealisticSparklesIcon className="w-4 h-4 text-emerald-600" />
+          <span>100% Authentic Photos</span>
         </div>
       </div>
 
-      <div className="flex flex-col gap-10 md:gap-20">
+      {/* 3-Column Portfolio Grid: Fits the 1:1 square photos with ZERO cropping or zoom */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
         {PROJECTS.map((project, index) => (
           <ProjectCard key={project.id} item={project} index={index} />
         ))}
@@ -158,4 +173,3 @@ export const ProjectsSection: React.FC = () => {
     </section>
   );
 };
-

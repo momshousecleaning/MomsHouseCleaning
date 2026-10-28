@@ -400,9 +400,35 @@ export const Contact: React.FC<ContactPageProps> = ({
             </span>
 
             <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[#051A24]">
+              {/* Yelp */}
+              <a
+                href="https://www.yelp.com/biz/moms-house-cleaning-san-antonio"
+                target="_blank"
+                rel="noopener noreferrer"
+                id="social-yelp"
+                aria-label="Yelp"
+                className="flex items-center gap-1.5 py-1 px-2.5 rounded-full bg-red-50 hover:bg-red-100 text-red-700 transition-colors border border-red-200"
+              >
+                <span className="font-bold text-xs uppercase font-mono">Yelp</span>
+                <span className="text-xs font-semibold">★ 4.9</span>
+              </a>
+
+              {/* Nextdoor */}
+              <a
+                href="https://nextdoor.com/pages/moms-house-cleaning-san-antonio-tx/"
+                target="_blank"
+                rel="noopener noreferrer"
+                id="social-nextdoor"
+                aria-label="Nextdoor"
+                className="flex items-center gap-1.5 py-1 px-2 rounded-full hover:bg-slate-100 transition-colors"
+              >
+                <RealisticShareIcon className="w-5 h-5" />
+                <span className="text-sm font-medium">Nextdoor</span>
+              </a>
+
               {/* Facebook */}
               <a
-                href="https://www.facebook.com/profile.php?id=100063775830569"
+                href="https://web.facebook.com/people/Moms-House-Cleaning"
                 target="_blank"
                 rel="noopener noreferrer"
                 id="social-facebook"
@@ -411,32 +437,6 @@ export const Contact: React.FC<ContactPageProps> = ({
               >
                 <RealisticFacebookIcon className="w-5 h-5" />
                 <span className="text-sm font-medium">Facebook</span>
-              </a>
-
-              {/* X (Twitter) */}
-              <a
-                href="https://x.com/momshouseclean"
-                target="_blank"
-                rel="noopener noreferrer"
-                id="social-x"
-                aria-label="X (formerly Twitter)"
-                className="flex items-center gap-1.5 py-1 px-2 rounded-full hover:bg-slate-100 transition-colors"
-              >
-                <RealisticXSocialIcon className="w-5 h-5" />
-                <span className="text-sm font-medium">X</span>
-              </a>
-
-              {/* LinkedIn */}
-              <a
-                href="https://www.linkedin.com/company/932992/"
-                target="_blank"
-                rel="noopener noreferrer"
-                id="social-linkedin"
-                aria-label="LinkedIn"
-                className="flex items-center gap-1.5 py-1 px-2 rounded-full hover:bg-slate-100 transition-colors"
-              >
-                <RealisticLinkedinIcon className="w-5 h-5" />
-                <span className="text-sm font-medium">LinkedIn</span>
               </a>
 
               {/* Google */}
@@ -463,19 +463,6 @@ export const Contact: React.FC<ContactPageProps> = ({
               >
                 <RealisticAlignableIcon className="w-5 h-5" />
                 <span className="text-sm font-medium">Alignable</span>
-              </a>
-
-              {/* Nextdoor */}
-              <a
-                href="https://nextdoor.com/pages/moms-house-cleaning-san-antonio-tx/"
-                target="_blank"
-                rel="noopener noreferrer"
-                id="social-nextdoor"
-                aria-label="Nextdoor"
-                className="flex items-center gap-1.5 py-1 px-2 rounded-full hover:bg-slate-100 transition-colors"
-              >
-                <RealisticShareIcon className="w-5 h-5" />
-                <span className="text-sm font-medium">Nextdoor</span>
               </a>
             </div>
           </div>
@@ -511,6 +498,16 @@ export const Contact: React.FC<ContactPageProps> = ({
             >
               210.380.8066
             </a>
+
+            <div className="mt-2 flex items-center gap-2 text-sm text-slate-600">
+              <span className="font-mono text-xs uppercase text-slate-400">Email:</span>
+              <a
+                href="mailto:info@momshousecleaning.com"
+                className="font-mono text-slate-800 hover:text-emerald-700 font-semibold underline underline-offset-4"
+              >
+                info@momshousecleaning.com
+              </a>
+            </div>
 
             <div className="border-t border-slate-200/80 my-6" />
 
