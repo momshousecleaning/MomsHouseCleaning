@@ -1,7 +1,7 @@
 import React, { useState, useRef, useCallback } from 'react';
 import { MoveHorizontal } from 'lucide-react';
-import beforeImg from '../images/before.webp';
-import afterImg from '../images/after.webp';
+import beforeImg from '../images/heavy-grease-grime-dirty-kitchen-before-san-antonio.webp';
+import afterImg from '../images/showroom-clean-kitchen-transformation-after-san-antonio.webp';
 
 export default function BeforeAfterSlider() {
   const [sliderPos, setSliderPos] = useState<number>(50);
@@ -58,7 +58,11 @@ export default function BeforeAfterSlider() {
         <div className="absolute inset-0 w-full h-full">
           <img 
             src={afterImg} 
-            alt="Sparkling Clean Kitchen - After" 
+            alt="Showroom sparkling clean kitchen transformation after deep cleaning in San Antonio TX" 
+            width={1461}
+            height={1076}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
           {/* AFTER LABEL - Dark Blue text, Base Blue background */}
@@ -76,7 +80,11 @@ export default function BeforeAfterSlider() {
         >
           <img 
             src={beforeImg} 
-            alt="Messy Kitchen - Before" 
+            alt="Heavy grease, baked-on grime, and cluttered kitchen before professional cleaning in San Antonio" 
+            width={1457}
+            height={1079}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
 

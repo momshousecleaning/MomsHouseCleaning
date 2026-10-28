@@ -30,19 +30,50 @@ import { Contact } from './pages/Contact';
 import { About } from './pages/About';
 import { Testimonials } from './pages/Testimonials';
 import { PaymentOptions } from './pages/PaymentOptions';
+import ServiceLandingPage from './components/ServiceLandingPage';
+
+const LANDING_SLUG_MAP: Record<string, string> = {
+  'deep-kitchen-cleaning-san-antonio': 'deep-kitchen',
+  'move-out-cleaning-stone-oak': 'move-out',
+  'recurring-maid-service-bexar-county': 'whole-home',
+  'bathroom-disinfection-san-antonio': 'bathroom-sanitization',
+};
+
+const SERVICE_ID_TO_SLUG: Record<string, string> = {
+  'deep-kitchen': 'deep-kitchen-cleaning-san-antonio',
+  'move-out': 'move-out-cleaning-stone-oak',
+  'whole-home': 'recurring-maid-service-bexar-county',
+  'bathroom-sanitization': 'bathroom-disinfection-san-antonio',
+};
+
+const getLandingServiceIdFromPath = (pathname: string): string | null => {
+  const clean = pathname.toLowerCase().replace(/^\/|\/$/g, '');
+  return LANDING_SLUG_MAP[clean] || null;
+};
 
 export default function App() {
-  const [currentRoute, setCurrentRoute] = useState<'home' | 'services' | 'contact' | 'about' | 'testimonials' | 'payment'>(() => {
+  const [landingServiceId, setLandingServiceId] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      const match = getLandingServiceIdFromPath(window.location.pathname);
+      if (match) return match;
+    }
+    return 'deep-kitchen';
+  });
+
+  const [currentRoute, setCurrentRoute] = useState<'home' | 'services' | 'contact' | 'about' | 'testimonials' | 'payment' | 'landing'>(() => {
     if (typeof window !== 'undefined') {
       const path = window.location.pathname.toLowerCase();
       const hash = window.location.hash.toLowerCase();
+      const landingMatch = getLandingServiceIdFromPath(path);
+      if (landingMatch) return 'landing';
+
       if (path === '/services' || path === '/services/' || path === '/our-services' || path === '/our-services/' || hash === '#/services' || hash === '#services' || hash === '#our-services') {
         return 'services';
       }
       if (path === '/contact' || path === '/contact/' || path === '/contact-us' || path === '/contact-us/' || hash === '#/contact' || hash === '#contact' || hash === '#contact-us') {
         return 'contact';
       }
-      if (path === '/about' || path === '/about/' || hash === '#/about' || hash === '#about') {
+      if (path === '/about' || path === '/about/' || path === '/about-us' || path === '/about-us/' || hash === '#/about' || hash === '#about' || hash === '#about-us') {
         return 'about';
       }
       if (path === '/testimonials' || path === '/testimonials/' || hash === '#/testimonials' || hash === '#testimonials') {
@@ -61,20 +92,47 @@ export default function App() {
   const [infoModalType, setInfoModalType] = useState<'about' | 'payment' | 'photos' | 'contact' | null>(null);
   const lenisRef = React.useRef<Lenis | null>(null);
 
-  // Normalize legacy and unslashed URLs to canonical paths in browser history
+  // Normalize legacy URLs, spam parameters, and unslashed paths in browser history
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const path = window.location.pathname.toLowerCase();
-      if (path === '/services' || path === '/services/' || path === '/our-services') {
+      const search = window.location.search.toLowerCase();
+
+      // DEFENSE 1: Intercept legacy spam parameters (?u= and ?p=) and unwanted translation paths
+      const hasSpamQuery = search.includes('u=') || search.includes('p=');
+      const isTranslationPath = /^\/(de|tr|sv|zh|pl|pt|fr|fi|es|no|nl)(\/|$)/.test(path);
+
+      if (hasSpamQuery || isTranslationPath) {
+        // Inject a strict noindex, nofollow tag into document head to stop search engines from indexing spam queries
+        const meta = document.createElement('meta');
+        meta.name = 'robots';
+        meta.content = 'noindex, nofollow, noarchive';
+        document.head.appendChild(meta);
+
+        // Strip spam query or redirect to canonical clean path
+        const cleanPath = isTranslationPath ? '/' : path;
+        window.history.replaceState({}, '', cleanPath);
+        return;
+      }
+
+      const landingMatch = getLandingServiceIdFromPath(path);
+      if (landingMatch) {
+        const canonicalSlug = SERVICE_ID_TO_SLUG[landingMatch];
+        if (path === `/${canonicalSlug}`) {
+          window.history.replaceState({}, '', `/${canonicalSlug}/`);
+        }
+      } else if (path === '/services' || path === '/services/' || path === '/our-services') {
         window.history.replaceState({}, '', '/our-services/');
       } else if (path === '/contact' || path === '/contact/' || path === '/contact-us') {
         window.history.replaceState({}, '', '/contact-us/');
-      } else if (path === '/about') {
+      } else if (path === '/about' || path === '/about-us' || path === '/about-us/') {
         window.history.replaceState({}, '', '/about/');
       } else if (path === '/testimonials') {
         window.history.replaceState({}, '', '/testimonials/');
       } else if (path === '/payment' || path === '/payment-options' || path === '/payment-options/') {
         window.history.replaceState({}, '', '/payment/');
+      } else if (path === '/index.php' || path === '/index.jsp') {
+        window.history.replaceState({}, '', '/');
       }
     }
   }, []);
@@ -125,11 +183,15 @@ export default function App() {
     const handlePopState = () => {
       const path = window.location.pathname.toLowerCase();
       const hash = window.location.hash.toLowerCase();
-      if (path === '/services' || path === '/services/' || path === '/our-services' || path === '/our-services/' || hash === '#/services' || hash === '#services' || hash === '#our-services') {
+      const landingMatch = getLandingServiceIdFromPath(path);
+      if (landingMatch) {
+        setLandingServiceId(landingMatch);
+        setCurrentRoute('landing');
+      } else if (path === '/services' || path === '/services/' || path === '/our-services' || path === '/our-services/' || hash === '#/services' || hash === '#services' || hash === '#our-services') {
         setCurrentRoute('services');
       } else if (path === '/contact' || path === '/contact/' || path === '/contact-us' || path === '/contact-us/' || hash === '#/contact' || hash === '#contact' || hash === '#contact-us') {
         setCurrentRoute('contact');
-      } else if (path === '/about' || path === '/about/' || hash === '#/about' || hash === '#about') {
+      } else if (path === '/about' || path === '/about/' || path === '/about-us' || path === '/about-us/' || hash === '#/about' || hash === '#about' || hash === '#about-us') {
         setCurrentRoute('about');
       } else if (path === '/testimonials' || path === '/testimonials/' || hash === '#/testimonials' || hash === '#testimonials') {
         setCurrentRoute('testimonials');
@@ -144,7 +206,19 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const navigateTo = (route: 'home' | 'services' | 'contact' | 'about' | 'testimonials' | 'payment') => {
+  const navigateTo = (route: 'home' | 'services' | 'contact' | 'about' | 'testimonials' | 'payment' | 'landing', serviceId?: string) => {
+    if (route === 'landing' && serviceId) {
+      setLandingServiceId(serviceId);
+      setCurrentRoute('landing');
+      const targetSlug = SERVICE_ID_TO_SLUG[serviceId] || 'deep-kitchen-cleaning-san-antonio';
+      const targetUrl = `/${targetSlug}/`;
+      if (window.location.pathname !== targetUrl) {
+        window.history.pushState({}, '', targetUrl);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     setCurrentRoute(route);
     let targetUrl = '/';
     if (route === 'services') targetUrl = '/our-services/';
@@ -203,8 +277,8 @@ export default function App() {
           onOpenEstimate={() => handleOpenEstimate('General Inquiries')} 
         />
 
-        {/* Main Content Area with top offset for fixed navbar & announcement bar */}
-        <div className="w-full pt-[116px] flex flex-col items-center">
+        {/* Main Content Area with responsive top offset for fixed navbar & multi-line mobile announcement bar */}
+        <div className="w-full pt-[136px] sm:pt-[124px] md:pt-[116px] flex flex-col items-center">
           {currentRoute === 'services' ? (
             <Services
               onNavigateHome={() => navigateTo('home')}
@@ -260,6 +334,18 @@ export default function App() {
               onNavigateAbout={() => navigateTo('about')}
               onNavigateTestimonials={() => navigateTo('testimonials')}
               onOpenEstimate={handleOpenEstimate}
+              onOpenPhotos={() => setInfoModalType('photos')}
+            />
+          ) : currentRoute === 'landing' ? (
+            <ServiceLandingPage
+              initialServiceId={landingServiceId}
+              onNavigateHome={() => navigateTo('home')}
+              onNavigateServices={() => navigateTo('services')}
+              onNavigateContact={() => navigateTo('contact')}
+              onOpenEstimate={handleOpenEstimate}
+              onOpenAbout={() => navigateTo('about')}
+              onOpenTestimonials={handleScrollToTestimonials}
+              onOpenPayment={() => navigateTo('payment')}
               onOpenPhotos={() => setInfoModalType('photos')}
             />
           ) : (

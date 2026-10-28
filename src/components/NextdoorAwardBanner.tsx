@@ -35,8 +35,10 @@ export const NextdoorAwardBanner: React.FC<NextdoorAwardBannerProps> = ({
 
             <img
               src="/nextdoor-fave-2026.jpg"
-              alt="2026 Nextdoor Fave Awards Winner - Voted by neighbors on Nextdoor"
-              className="w-full max-w-[420px] rounded-xl object-cover shadow-md border border-white/10 block"
+              alt="2026 Nextdoor Fave Awards Winner - Voted by neighbors in San Antonio on Nextdoor"
+              width={420}
+              height={220}
+              className="w-full max-w-[420px] h-auto rounded-xl object-cover shadow-md border border-white/10 block"
               loading="lazy"
             />
           </div>

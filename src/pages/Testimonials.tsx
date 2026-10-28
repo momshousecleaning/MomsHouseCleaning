@@ -39,6 +39,40 @@ export const testimonialsData = [
   { name: "Michelle J.", text: "Great quality of service. Punctual, friendly, and provide excellent customer service." }
 ];
 
+export const TESTIMONIALS_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  'name': "Mom's House Cleaning",
+  'image': 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=80',
+  'telephone': '+12103808066',
+  'address': {
+    '@type': 'PostalAddress',
+    'addressLocality': 'San Antonio',
+    'addressRegion': 'TX',
+    'addressCountry': 'US',
+  },
+  'aggregateRating': {
+    '@type': 'AggregateRating',
+    'ratingValue': '4.9',
+    'reviewCount': testimonialsData.length.toString(),
+    'bestRating': '5',
+    'worstRating': '1',
+  },
+  'review': testimonialsData.slice(0, 10).map((t) => ({
+    '@type': 'Review',
+    'author': {
+      '@type': 'Person',
+      'name': t.name,
+    },
+    'reviewRating': {
+      '@type': 'Rating',
+      'ratingValue': '5',
+      'bestRating': '5',
+    },
+    'reviewBody': t.text,
+  })),
+};
+
 interface TestimonialsPageProps {
   onNavigateHome: () => void;
   onNavigateServices: () => void;
@@ -94,6 +128,9 @@ export const Testimonials: React.FC<TestimonialsPageProps> = ({
           name="twitter:description"
           content="Read verified client reviews and ratings for Mom's House Cleaning in San Antonio, TX. Discover why San Antonio homeowners trust our thorough, reliable maids."
         />
+        <script type="application/ld+json">
+          {JSON.stringify(TESTIMONIALS_SCHEMA)}
+        </script>
       </Helmet>
 
       {/* Breadcrumb / Back Navigation */}

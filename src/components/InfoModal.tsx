@@ -124,36 +124,48 @@ export const InfoModal: React.FC<InfoModalProps> = ({
               <img
                 src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=400&q=80"
                 alt="Meticulous move-out bathroom sanitization and fixture detailing in San Antonio"
+                width={400}
+                height={300}
                 referrerPolicy="no-referrer"
                 className="rounded-xl h-28 sm:h-32 w-full object-cover shadow-sm"
               />
               <img
                 src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=400&q=80"
                 alt="Pristine modern kitchen countertop and sink deep cleaned in San Antonio"
+                width={400}
+                height={300}
                 referrerPolicy="no-referrer"
                 className="rounded-xl h-28 sm:h-32 w-full object-cover shadow-sm"
               />
               <img
                 src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=400&q=80"
                 alt="Spotless residential living room detail cleaning and staging"
+                width={400}
+                height={300}
                 referrerPolicy="no-referrer"
                 className="rounded-xl h-28 sm:h-32 w-full object-cover shadow-sm"
               />
               <img
                 src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=80"
                 alt="Professional high-powered carpet cleaning and fiber extraction in San Antonio TX"
+                width={400}
+                height={300}
                 referrerPolicy="no-referrer"
                 className="rounded-xl h-28 sm:h-32 w-full object-cover shadow-sm"
               />
               <img
                 src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=400&q=80"
                 alt="Immaculate hard surface floor scrubbing and polishing service"
+                width={400}
+                height={300}
                 referrerPolicy="no-referrer"
                 className="rounded-xl h-28 sm:h-32 w-full object-cover shadow-sm"
               />
               <img
                 src="https://images.unsplash.com/photo-1592417817098-8f3d6eb22513?auto=format&fit=crop&w=400&q=80"
                 alt="Well-manicured residential lawn mowing and curb edging in San Antonio"
+                width={400}
+                height={300}
                 referrerPolicy="no-referrer"
                 className="rounded-xl h-28 sm:h-32 w-full object-cover shadow-sm"
               />

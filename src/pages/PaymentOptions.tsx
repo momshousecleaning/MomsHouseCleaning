@@ -48,7 +48,7 @@ export const PaymentOptions: React.FC<PaymentOptionsProps> = ({
   return (
     <PayPalScriptProvider
       options={{
-        clientId: 'AVGP-plycWakmbhyVna9G1ZPvKqC62VZQIHGu2MwhTI_DSlC8shGO-wansDgvp8lrCWqigRLwgWPw_Tx',
+        clientId: import.meta.env.VITE_PAYPAL_CLIENT_ID || 'AVGP-plycWakmbhyVna9G1ZPvKqC62VZQIHGu2MwhTI_DSlC8shGO-wansDgvp8lrCWqigRLwgWPw_Tx',
         currency: 'USD',
         intent: 'capture',
       }}

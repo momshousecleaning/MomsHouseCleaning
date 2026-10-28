@@ -630,6 +630,105 @@ export const Services: React.FC<ServicesPageProps> = ({
         </div>
       </section>
 
+      {/* SECTION: REGIONAL & TARGETED DEEP CARE GUIDES */}
+      <section className="w-full max-w-7xl px-4 md:px-12 mx-auto mb-16">
+        <div className="bg-gradient-to-br from-slate-900 to-[#0A2533] rounded-3xl p-6 sm:p-10 text-white shadow-xl">
+          <div className="max-w-3xl mb-8">
+            <span className="font-mono text-xs uppercase tracking-widest text-emerald-400 font-semibold block mb-2">
+              San Antonio & Bexar County Special Guides
+            </span>
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight mb-3">
+              Specialized Service Spotlights
+            </h2>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Explore dedicated deliverables, before & after transformations, and localized pricing for our most requested San Antonio services.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a
+              href="/deep-kitchen-cleaning-san-antonio/"
+              className="group p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all flex flex-col justify-between"
+            >
+              <div>
+                <span className="text-xs font-mono text-pink-300 font-bold uppercase tracking-wider block mb-1">
+                  San Antonio Metro
+                </span>
+                <h3 className="font-bold text-white text-base group-hover:text-pink-300 transition-colors mb-2">
+                  Deep Kitchen Cleaning
+                </h3>
+                <p className="text-xs text-slate-400 leading-relaxed mb-4">
+                  Heavy stove degreasing, oven interior detail, and hard water lime removal.
+                </p>
+              </div>
+              <span className="text-xs font-bold text-emerald-400 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                View Service & Pricing →
+              </span>
+            </a>
+
+            <a
+              href="/move-out-cleaning-stone-oak/"
+              className="group p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all flex flex-col justify-between"
+            >
+              <div>
+                <span className="text-xs font-mono text-pink-300 font-bold uppercase tracking-wider block mb-1">
+                  Stone Oak Focus
+                </span>
+                <h3 className="font-bold text-white text-base group-hover:text-pink-300 transition-colors mb-2">
+                  Move-Out Make-Ready
+                </h3>
+                <p className="text-xs text-slate-400 leading-relaxed mb-4">
+                  100% deposit return standard for tenants, landlords, and real estate listings.
+                </p>
+              </div>
+              <span className="text-xs font-bold text-emerald-400 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                View Service & Pricing →
+              </span>
+            </a>
+
+            <a
+              href="/recurring-maid-service-bexar-county/"
+              className="group p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all flex flex-col justify-between"
+            >
+              <div>
+                <span className="text-xs font-mono text-pink-300 font-bold uppercase tracking-wider block mb-1">
+                  Bexar County
+                </span>
+                <h3 className="font-bold text-white text-base group-hover:text-pink-300 transition-colors mb-2">
+                  Recurring Maid Service
+                </h3>
+                <p className="text-xs text-slate-400 leading-relaxed mb-4">
+                  Weekly, bi-weekly, or monthly visits with your dedicated 100% W-2 cleaning crew.
+                </p>
+              </div>
+              <span className="text-xs font-bold text-emerald-400 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                View Service & Pricing →
+              </span>
+            </a>
+
+            <a
+              href="/bathroom-disinfection-san-antonio/"
+              className="group p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all flex flex-col justify-between"
+            >
+              <div>
+                <span className="text-xs font-mono text-pink-300 font-bold uppercase tracking-wider block mb-1">
+                  Hard Water Care
+                </span>
+                <h3 className="font-bold text-white text-base group-hover:text-pink-300 transition-colors mb-2">
+                  Bathroom Steam Sanitization
+                </h3>
+                <p className="text-xs text-slate-400 leading-relaxed mb-4">
+                  Dissolves stubborn calcium scale and soap scum without etching tile or glass.
+                </p>
+              </div>
+              <span className="text-xs font-bold text-emerald-400 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                View Service & Pricing →
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <Footer
         onOpenEstimate={() => handleRequestEstimate('Initial Cleaning')}

@@ -14,7 +14,7 @@ import { Footer } from '../components/Footer';
 import { CopyrightBar } from '../components/CopyrightBar';
 import { BottomNav } from '../components/BottomNav';
 import { NextdoorAwardBanner } from '../components/NextdoorAwardBanner';
-import img01 from '../images/01.webp';
+import img01 from '../images/glen-and-lisa-talley-owners-moms-house-cleaning-san-antonio.webp';
 
 interface AboutAudioPlayerProps {
   id: string;
@@ -224,6 +224,8 @@ export const About: React.FC<AboutPageProps> = ({
                 id="founders-image"
                 src={img01}
                 alt="Glen and Lisa Talley, owners of Mom's House Cleaning in San Antonio, TX"
+                width={800}
+                height={1067}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full aspect-square object-cover rounded-[32px] hover:scale-105 transition-transform duration-700 will-change-transform"

@@ -67,7 +67,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="absolute -left-4 md:-left-12 lg:-left-14 top-1/2 -translate-y-1/2 z-20 hidden sm:block pointer-events-none">
             <img
               src="/awards2026.png"
-              alt="2026 Nextdoor Fave Winner"
+              alt="2026 Nextdoor Fave Winner - Mom's House Cleaning San Antonio"
+              width={112}
+              height={112}
               className="w-20 md:w-28 h-20 md:h-28 object-contain transform -rotate-6 hover:rotate-0 transition-transform duration-300 drop-shadow-2xl pointer-events-auto"
             />
           </div>
@@ -76,7 +78,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="sm:hidden flex items-center justify-center gap-2 mb-2">
             <img
               src="/awards2026.png"
-              alt="2026 Nextdoor Fave Winner"
+              alt="2026 Nextdoor Fave Winner - Mom's House Cleaning San Antonio"
+              width={100}
+              height={100}
               className="w-[100px] h-[100px] object-contain transform -rotate-6 drop-shadow-lg shrink-0"
               style={{ width: '100px', height: '100px' }}
             />

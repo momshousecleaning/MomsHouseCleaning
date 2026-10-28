@@ -113,6 +113,37 @@ export const Footer: React.FC<FooterProps> = ({
               FAQs
             </button>
           </div>
+
+          {/* Column 3: Local Focus Services (SEO Silo Links) */}
+          <div id="footer-col-3" className="flex flex-col gap-2.5">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#051A24]/60 font-semibold mb-1">
+              Local Specialties
+            </span>
+            <a
+              href="/deep-kitchen-cleaning-san-antonio/"
+              className="text-left text-sm text-[#051A24] hover:text-blue-700 transition-colors font-medium"
+            >
+              Kitchen Deep Degrease
+            </a>
+            <a
+              href="/move-out-cleaning-stone-oak/"
+              className="text-left text-sm text-[#051A24] hover:text-blue-700 transition-colors font-medium"
+            >
+              Stone Oak Move-Out Clean
+            </a>
+            <a
+              href="/recurring-maid-service-bexar-county/"
+              className="text-left text-sm text-[#051A24] hover:text-blue-700 transition-colors font-medium"
+            >
+              Bexar County Maid Care
+            </a>
+            <a
+              href="/bathroom-disinfection-san-antonio/"
+              className="text-left text-sm text-[#051A24] hover:text-blue-700 transition-colors font-medium"
+            >
+              Bathroom Steam Sanitization
+            </a>
+          </div>
         </div>
       </div>
     </footer>

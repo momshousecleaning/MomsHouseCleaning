@@ -1,10 +1,10 @@
 import React from 'react';
 import { RealisticCheckCircle2Icon } from './RealisticIcons';
 import { useInViewAnimation } from '../hooks/useInViewAnimation';
-import logo01 from '../images/logo01.webp';
-import logo02 from '../images/logo02.webp';
-import logo03 from '../images/logo03.webp';
-import logo04 from '../images/logo04.webp';
+import logo01 from '../images/angies-list-super-service-award-2019-san-antonio.webp';
+import logo02 from '../images/best-of-home-advisor-2021-winner-moms-house-cleaning.webp';
+import logo03 from '../images/texas-best-cleaning-service-winner-2024.webp';
+import logo04 from '../images/san-antonio-best-cleaning-service-winner-2024.webp';
 
 const PEACE_OF_MIND_ITEMS = [
   'Fully licensed, bonded, and insured for your protection.',
@@ -158,6 +158,8 @@ export const PeaceOfMindSection: React.FC = () => {
                   <img
                     src={award.image}
                     alt={award.title}
+                    width={112}
+                    height={112}
                     className="h-28 w-28 object-contain mx-auto my-3"
                     loading="lazy"
                   />
@@ -193,6 +195,8 @@ export const PeaceOfMindSection: React.FC = () => {
                 <img
                   src="/awards2026.png"
                   alt="2026 Nextdoor Fave Winner"
+                  width={112}
+                  height={112}
                   className="h-28 w-28 object-contain mx-auto my-3"
                   loading="lazy"
                 />

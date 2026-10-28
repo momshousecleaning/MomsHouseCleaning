@@ -82,7 +82,7 @@ export const Contact: React.FC<ContactPageProps> = ({
     setErrorMessage('');
 
     const formDataPayload = {
-      access_key: '536d3fde-53b7-400e-8d58-a78ed6276835',
+      access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '536d3fde-53b7-400e-8d58-a78ed6276835',
       name: formData.name,
       email: formData.email,
       phone: formData.phone,

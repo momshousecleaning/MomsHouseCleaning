@@ -70,9 +70,9 @@ const AudioCard: React.FC<AudioCardProps> = ({
               {subtitle}
             </span>
           </div>
-          <h2 className="font-heading text-xl md:text-2xl font-semibold text-[#0D212C] tracking-tight">
+          <h3 className="font-heading text-xl md:text-2xl font-semibold text-[#0D212C] tracking-tight">
             {title}
-          </h2>
+          </h3>
         </div>
 
         <span className="font-mono text-xs text-[#273C46]/70 bg-slate-50 px-2.5 py-1 rounded-full border border-slate-200/50">
@@ -123,13 +123,13 @@ export const AudioCommercialsSection: React.FC = () => {
             isInView ? 'animate-fade-in-up' : 'opacity-0'
           }`}
         >
-          <h2
+          <div
             id="radio-archives-badge"
             className="flex items-center gap-2 mb-2 text-xs uppercase font-mono tracking-widest text-[#051A24]/60 font-semibold"
           >
             <RealisticRadioIcon className="w-4 h-4" />
             <span>Radio Archives</span>
-          </h2>
+          </div>
 
           <h2
             id="audio-heading"

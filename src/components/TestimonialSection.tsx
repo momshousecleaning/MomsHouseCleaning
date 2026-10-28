@@ -128,6 +128,8 @@ export const TestimonialSection: React.FC = () => {
             id="parallax-image"
             src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
             alt="Sunlit spotless residential home interior cleaned by Mom's House Cleaning in San Antonio"
+            width={800}
+            height={600}
             loading="lazy"
             referrerPolicy="no-referrer"
             style={{

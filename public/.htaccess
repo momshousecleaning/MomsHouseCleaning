@@ -1,0 +1,65 @@
+# ==============================================================================
+# Mom's House Cleaning - Production Apache / LiteSpeed Configuration
+# Technical SEO, 301 Canonical Redirects, 410 Gone Spam Defenses
+# ==============================================================================
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # ----------------------------------------------------------------------------
+  # 1. CANONICAL ENFORCEMENT: SINGLE-HOP REDIRECT TO HTTPS & WWW
+  # ----------------------------------------------------------------------------
+  # Redirect HTTP or non-www to https://www.momshousecleaning.com/
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^momshousecleaning\.com$ [NC]
+  RewriteRule ^(.*)$ https://www.momshousecleaning.com/$1 [L,R=301]
+
+  # ----------------------------------------------------------------------------
+  # 2. 410 GONE FOR LEGACY SPAM QUERY STRINGS (?u= and ?p=)
+  # ----------------------------------------------------------------------------
+  # Return 410 Gone immediately for hacked spam product URLs (?u=...)
+  RewriteCond %{QUERY_STRING} (?:^|&)u= [NC]
+  RewriteRule ^ - [G,L]
+
+  # Return 410 Gone immediately for legacy WordPress ID queries (?p=...)
+  RewriteCond %{QUERY_STRING} (?:^|&)p= [NC]
+  RewriteRule ^ - [G,L]
+
+  # ----------------------------------------------------------------------------
+  # 3. 410 GONE FOR UNWANTED AUTO-TRANSLATION DIRECTORIES
+  # ----------------------------------------------------------------------------
+  RewriteRule ^(de|tr|sv|zh|pl|pt|fr|fi|es|no|nl)(/.*)?$ - [G,L]
+
+  # ----------------------------------------------------------------------------
+  # 4. 301 REDIRECTS FOR LEGACY INDEX ENDPOINTS
+  # ----------------------------------------------------------------------------
+  RewriteRule ^index\.php$ / [R=301,L]
+  RewriteRule ^index\.jsp$ / [R=301,L]
+
+  # ----------------------------------------------------------------------------
+  # 5. 301 REDIRECTS FOR LEGACY / ALTERNATIVE SLUGS
+  # ----------------------------------------------------------------------------
+  RewriteRule ^about-us/?$ /about/ [R=301,L]
+  RewriteRule ^services/?$ /our-services/ [R=301,L]
+  RewriteRule ^contact/?$ /contact-us/ [R=301,L]
+  RewriteRule ^payment-options/?$ /payment/ [R=301,L]
+
+  # ----------------------------------------------------------------------------
+  # 6. SPA FRONT CONTROLLER ROUTING
+  # ----------------------------------------------------------------------------
+  # If the requested file or directory does not exist, route to index.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Security: Prevent directory browsing
+Options -Indexes
+
+# Security Headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

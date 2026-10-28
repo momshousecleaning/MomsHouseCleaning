@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { ChevronDown, HelpCircle, PhoneCall } from 'lucide-react';
 import { useInViewAnimation } from '../hooks/useInViewAnimation';
 import { RealisticSparklesIcon } from './RealisticIcons';
@@ -32,6 +33,19 @@ const FAQS: FaqItem[] = [
   },
 ];
 
+const FAQ_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  'mainEntity': FAQS.map((faq) => ({
+    '@type': 'Question',
+    'name': faq.question,
+    'acceptedAnswer': {
+      '@type': 'Answer',
+      'text': faq.answer,
+    },
+  })),
+};
+
 interface FaqSectionProps {
   onOpenEstimate?: () => void;
 }
@@ -54,6 +68,12 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenEstimate }) => {
       }`}
       aria-labelledby="faq-main-heading"
     >
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify(FAQ_SCHEMA)}
+        </script>
+      </Helmet>
+
       {/* Header Tag / Badge */}
       <div className="flex flex-col items-center text-center mb-8 md:mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200/80 mb-3">

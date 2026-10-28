@@ -1,84 +1,65 @@
 {
-  "trailingSlash": true,
-  "headers": [
+  "redirects": [
     {
-      "source": "/sitemap.xml",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/xml; charset=utf-8"
-        }
-      ]
+      "source": "/index.php",
+      "destination": "/",
+      "permanent": true
     },
     {
-      "source": "/robots.txt",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/plain; charset=utf-8"
-        }
-      ]
+      "source": "/index.jsp",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/:path*",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/our-services/",
+      "permanent": true
+    },
+    {
+      "source": "/services/:path*",
+      "destination": "/our-services/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/contact/:path*",
+      "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/payment-options",
+      "destination": "/payment/",
+      "permanent": true
+    },
+    {
+      "source": "/payment-options/:path*",
+      "destination": "/payment/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(de|tr|sv|zh|pl|pt|fr|fi|es|no|nl)/:path*",
+      "destination": "/",
+      "statusCode": 410
     }
   ],
-  "routes": [
+  "rewrites": [
     {
-      "src": "/.*",
-      "has": [
-        {
-          "type": "query",
-          "key": "u"
-        }
-      ],
-      "status": 410
-    },
-    {
-      "src": "/.*",
-      "has": [
-        {
-          "type": "query",
-          "key": "p"
-        }
-      ],
-      "status": 410
-    },
-    {
-      "src": "^/(?:de|tr|sv|zh|pl|pt|fr|fi|es|no|nl)(?:/.*)?$",
-      "status": 410
-    },
-    {
-      "src": "^/(?:index\\.php|index\\.jsp)$",
-      "status": 301,
-      "headers": {
-        "Location": "/"
-      }
-    },
-    {
-      "src": "^/about-us/?$",
-      "status": 301,
-      "headers": {
-        "Location": "/about/"
-      }
-    },
-    {
-      "src": "^/services/?$",
-      "status": 301,
-      "headers": {
-        "Location": "/our-services/"
-      }
-    },
-    {
-      "src": "^/contact/?$",
-      "status": 301,
-      "headers": {
-        "Location": "/contact-us/"
-      }
-    },
-    {
-      "handle": "filesystem"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/index.html"
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }

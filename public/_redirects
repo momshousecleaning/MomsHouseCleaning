@@ -1,0 +1,31 @@
+# ==============================================================================
+# Mom's House Cleaning - Netlify & Cloudflare Pages Redirects
+# ==============================================================================
+
+# 301 Redirects for Legacy Index & Duplicate Pages
+/index.php                  /                               301!
+/index.jsp                  /                               301!
+/about-us                   /about/                         301!
+/about-us/*                 /about/                         301!
+/services                   /our-services/                  301!
+/services/*                 /our-services/                  301!
+/contact                    /contact-us/                    301!
+/contact/*                  /contact-us/                    301!
+/payment-options            /payment/                       301!
+/payment-options/*          /payment/                       301!
+
+# 410 Gone for Legacy Auto-Translation Folders
+/de/*                       /                               410!
+/tr/*                       /                               410!
+/sv/*                       /                               410!
+/zh/*                       /                               410!
+/pl/*                       /                               410!
+/pt/*                       /                               410!
+/fr/*                       /                               410!
+/fi/*                       /                               410!
+/es/*                       /                               410!
+/no/*                       /                               410!
+/nl/*                       /                               410!
+
+# SPA Fallback
+/*                          /index.html                     200

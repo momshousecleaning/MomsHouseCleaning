@@ -286,6 +286,8 @@ export const PartnerSection: React.FC = () => {
               <img
                 src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&h=200&q=80"
                 alt="Friendly cleaner specialist"
+                width={48}
+                height={48}
                 referrerPolicy="no-referrer"
                 className="w-12 h-12 rounded-full object-cover ring-2 ring-[#051A24]/20"
               />
