@@ -50,6 +50,26 @@
       "source": "/payment-options/:path*",
       "destination": "/payment/",
       "permanent": true
+    },
+    {
+      "source": "/about-us/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/services/",
+      "destination": "/our-services/",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/payment-options/",
+      "destination": "/payment/",
+      "permanent": true
     }
   ],
   "headers": [
