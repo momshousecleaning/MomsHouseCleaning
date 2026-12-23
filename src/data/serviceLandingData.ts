@@ -610,7 +610,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
         serviceTag: 'Recurring Maid Service'
       },
       {
-        id: 'w2',
+        id: 'military',
         name: 'Captain James Miller (Ret.)',
         location: 'Medical Center, San Antonio, TX',
         rating: 5,

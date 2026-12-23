@@ -397,7 +397,7 @@ export default function App() {
               {/* 3. REAL LOCAL WORK PORTFOLIO — Authentic Job Transformations */}
               <ProjectsSection />
 
-              {/* 4. TRUST, CREDENTIALS & AWARDS — Licensed, Bonded, Insured & Recognized Honors */}
+              {/* 4. TRUST, CREDENTIALS & AWARDS — Bonded, Insured & Recognized Honors */}
               <PeaceOfMindSection />
 
               {/* 5. GUARANTEE & SPECIAL DISCOUNTS — 24-Hour Redo Policy & Senior/Military Savings */}
