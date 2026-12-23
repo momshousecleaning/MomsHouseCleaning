@@ -205,7 +205,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                 </div>
                 <div>
                   <span className="text-xs uppercase font-mono text-[#273C46]">Operating Hours</span>
-                  <div className="text-sm text-[#051A24]">Every day: 7:00 AM – 8:00 PM</div>
+                  <div className="text-sm text-[#051A24]">Every day: 8:00 AM – 7:00 PM</div>
                 </div>
               </div>
 
