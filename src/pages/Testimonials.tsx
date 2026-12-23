@@ -54,7 +54,7 @@ export const TESTIMONIALS_SCHEMA = {
   'aggregateRating': {
     '@type': 'AggregateRating',
     'ratingValue': '4.9',
-    'reviewCount': testimonialsData.length.toString(),
+    'reviewCount': '150',
     'bestRating': '5',
     'worstRating': '1',
   },
