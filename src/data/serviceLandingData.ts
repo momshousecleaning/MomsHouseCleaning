@@ -265,7 +265,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
         location: 'The Dominion, TX',
         rating: 5,
         date: '2 weeks ago',
-        comment: '100% W-2 employees gave us total peace of mind. The granite countertop polish left zero streaks. I immediately signed up for bi-weekly kitchen visits!',
+        comment: 'Mom\'s House Cleaning gave us total peace of mind. The granite countertop polish left zero streaks. I immediately signed up for bi-weekly kitchen visits!',
         serviceTag: 'Deep Kitchen Cleaning'
       }
     ]
@@ -440,7 +440,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
         location: 'Castle Hills, TX',
         rating: 5,
         date: '2 weeks ago',
-        comment: 'We needed a same-day move-in clean for our home in Castle Hills. They responded within 60 seconds and sent a 3-person W-2 team that transformed the house.',
+        comment: 'We needed a same-day move-in clean for our home in Castle Hills. They responded within 60 seconds and sent a 3-person team that transformed the house.',
         serviceTag: 'Move-Out Cleaning'
       }
     ]
@@ -615,7 +615,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
         location: 'Medical Center, San Antonio, TX',
         rating: 5,
         date: '4 days ago',
-        comment: 'Military discount was applied instantly. The W-2 staff is punctual, respectful, and thorough. Highly recommended for San Antonio veterans!',
+        comment: 'Military discount was applied instantly. The staff is punctual, respectful, and thorough. Highly recommended for San Antonio veterans!',
         serviceTag: 'Recurring Maid Service'
       }
     ]
@@ -789,7 +789,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
         location: 'Stone Oak, TX',
         rating: 5,
         date: '3 weeks ago',
-        comment: 'Tile grout in the master bath looks like the day we moved in. Fast, courteous W-2 crew that took great care of our home.',
+        comment: 'Tile grout in the master bath looks like the day we moved in. Fast, courteous Mom\'s crew that took great care of our home.',
         serviceTag: 'Bathroom Disinfection'
       }
     ]
