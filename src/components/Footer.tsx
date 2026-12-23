@@ -95,6 +95,12 @@ export const Footer: React.FC<FooterProps> = ({
               About Us
             </a>
             <a
+              href="/service-areas/"
+              className="text-left text-base text-[#051A24] hover:opacity-70 transition-opacity font-normal no-underline"
+            >
+              Areas We Serve
+            </a>
+            <a
               href="/testimonials/"
               onClick={(e) => { e.preventDefault(); onOpenTestimonials(); }}
               className="text-left text-base text-[#051A24] hover:opacity-70 transition-opacity font-normal cursor-pointer no-underline"

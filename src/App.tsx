@@ -32,6 +32,7 @@ const Contact = React.lazy(() => import('./pages/Contact').then(m => ({ default:
 const About = React.lazy(() => import('./pages/About').then(m => ({ default: m.About })));
 const Testimonials = React.lazy(() => import('./pages/Testimonials').then(m => ({ default: m.Testimonials })));
 const PaymentOptions = React.lazy(() => import('./pages/PaymentOptions').then(m => ({ default: m.PaymentOptions })));
+const ServiceAreas = React.lazy(() => import('./pages/ServiceAreas').then(m => ({ default: m.ServiceAreas })));
 const ServiceLandingPage = React.lazy(() => import('./components/ServiceLandingPage'));
 
 const LANDING_SLUG_MAP: Record<string, string> = {
@@ -62,12 +63,13 @@ export default function App() {
     return 'deep-kitchen';
   });
 
-  const [currentRoute, setCurrentRoute] = useState<'home' | 'services' | 'contact' | 'about' | 'testimonials' | 'payment' | 'landing'>(() => {
+  const [currentRoute, setCurrentRoute] = useState<'home' | 'services' | 'contact' | 'about' | 'testimonials' | 'payment' | 'landing' | 'areas'>(() => {
     if (typeof window !== 'undefined') {
       const path = window.location.pathname.toLowerCase();
       const hash = window.location.hash.toLowerCase();
       const landingMatch = getLandingServiceIdFromPath(path);
       if (landingMatch) return 'landing';
+      if (/^\/service-areas\/?$/.test(path)) return 'areas';
 
       if (path === '/services' || path === '/services/' || path === '/our-services' || path === '/our-services/' || hash === '#/services' || hash === '#services' || hash === '#our-services') {
         return 'services';
@@ -93,6 +95,11 @@ export default function App() {
   const [isChecklistOpen, setIsChecklistOpen] = useState(false);
   const [infoModalType, setInfoModalType] = useState<'about' | 'payment' | 'photos' | 'contact' | null>(null);
   const lenisRef = React.useRef<Lenis | null>(null);
+
+  // Each route sets its own head tags, so remove the homepage copies from index.html
+  useEffect(() => {
+    document.querySelectorAll('head [data-static]').forEach((el) => el.remove());
+  }, []);
 
   // Normalize legacy URLs, spam parameters, and unslashed paths in browser history
   useEffect(() => {
@@ -189,6 +196,8 @@ export default function App() {
       if (landingMatch) {
         setLandingServiceId(landingMatch);
         setCurrentRoute('landing');
+      } else if (/^\/service-areas\/?$/.test(path)) {
+        setCurrentRoute('areas');
       } else if (path === '/services' || path === '/services/' || path === '/our-services' || path === '/our-services/' || hash === '#/services' || hash === '#services' || hash === '#our-services') {
         setCurrentRoute('services');
       } else if (path === '/contact' || path === '/contact/' || path === '/contact-us' || path === '/contact-us/' || hash === '#/contact' || hash === '#contact' || hash === '#contact-us') {
@@ -282,7 +291,18 @@ export default function App() {
         {/* Main Content Area with responsive top offset for fixed navbar & multi-line mobile announcement bar */}
         <div className="w-full pt-[140px] sm:pt-[136px] md:pt-[136px] flex flex-col items-center">
           <Suspense fallback={<div className="w-full min-h-[60vh] flex items-center justify-center"><div className="animate-pulse text-[#051A24]/40 font-heading text-lg">Loading...</div></div>}>
-          {currentRoute === 'services' ? (
+          {currentRoute === 'areas' ? (
+            <ServiceAreas
+              onNavigateHome={() => navigateTo('home')}
+              onNavigateServices={() => navigateTo('services')}
+              onNavigateContact={() => navigateTo('contact')}
+              onNavigateAbout={() => navigateTo('about')}
+              onNavigateTestimonials={() => navigateTo('testimonials')}
+              onOpenEstimate={handleOpenEstimate}
+              onOpenPhotos={() => setInfoModalType('photos')}
+              onOpenPayment={() => navigateTo('payment')}
+            />
+          ) : currentRoute === 'services' ? (
             <Services
               onNavigateHome={() => navigateTo('home')}
               onOpenEstimate={handleOpenEstimate}
@@ -355,23 +375,23 @@ export default function App() {
             <>
               {/* Home Canonical & Meta Tags */}
               <Helmet>
-                <title>House Cleaning San Antonio TX | Mom's House Cleaning</title>
+                <title>House Cleaning San Antonio & Bexar County | Mom's House Cleaning</title>
                 <meta
                   name="description"
-                  content="San Antonio's premier house cleaning & maid service since 1999. Deep cleaning, recurring housekeeping, make-readys, lawn care & carpet cleaning. Call (210) 380-8066."
+                  content="Maid service and deep cleaning in San Antonio and Bexar County since 1999: recurring, move-out, kitchen, bathroom, carpet and lawn. (210) 380-8066."
                 />
                 <link rel="canonical" href="https://www.momshousecleaning.com/" />
-                <meta property="og:title" content="House Cleaning San Antonio TX | Mom's House Cleaning" />
+                <meta property="og:title" content="House Cleaning San Antonio & Bexar County | Mom's House Cleaning" />
                 <meta
                   property="og:description"
-                  content="San Antonio's premier house cleaning & maid service since 1999. Deep cleaning, recurring housekeeping, make-readys, lawn care & carpet cleaning. Call (210) 380-8066."
+                  content="Maid service and deep cleaning in San Antonio and Bexar County since 1999: recurring, move-out, kitchen, bathroom, carpet and lawn. (210) 380-8066."
                 />
                 <meta property="og:url" content="https://www.momshousecleaning.com/" />
                 <meta property="og:type" content="website" />
-                <meta name="twitter:title" content="House Cleaning San Antonio TX | Mom's House Cleaning" />
+                <meta name="twitter:title" content="House Cleaning San Antonio & Bexar County | Mom's House Cleaning" />
                 <meta
                   name="twitter:description"
-                  content="San Antonio's premier house cleaning & maid service since 1999. Deep cleaning, recurring housekeeping, make-readys, lawn care & carpet cleaning. Call (210) 380-8066."
+                  content="Maid service and deep cleaning in San Antonio and Bexar County since 1999: recurring, move-out, kitchen, bathroom, carpet and lawn. (210) 380-8066."
                 />
               </Helmet>
 

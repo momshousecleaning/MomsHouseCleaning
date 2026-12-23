@@ -236,7 +236,7 @@ export default function ServiceLandingPage({
     <div className="bg-[#F8FAFC] text-[#051A24] min-h-screen flex flex-col items-center w-full relative overflow-x-hidden">
       {/* Route-Specific SEO Head Tags & Schema.org JSON-LD */}
       <Helmet>
-        <title>{currentService.serviceTitle} | Mom's House Cleaning San Antonio</title>
+        <title>{`${currentService.serviceTitle} | Mom's House Cleaning San Antonio`}</title>
         <meta name="description" content={currentService.metaDescription} />
         <link rel="canonical" href={`https://www.momshousecleaning.com/${currentService.slug}/`} />
         <meta property="og:title" content={`${currentService.serviceTitle} | Mom's House Cleaning`} />
