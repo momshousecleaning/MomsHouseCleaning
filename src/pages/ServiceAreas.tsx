@@ -35,6 +35,8 @@ const SERVICES = [
   { name: 'Recurring maid service (weekly, bi-weekly, monthly)', href: '/recurring-maid-service-bexar-county/' },
   { name: 'Deep kitchen cleaning and degreasing', href: '/deep-kitchen-cleaning-san-antonio/' },
   { name: 'Move-in / move-out make-ready cleaning', href: '/move-out-cleaning-stone-oak/' },
+  { name: 'Move-in cleaning', href: '/move-in-cleaning-san-antonio/' },
+  { name: 'Airbnb turnover cleaning', href: '/airbnb-turnover-cleaning-san-antonio/' },
   { name: 'Bathroom disinfection and descaling', href: '/bathroom-disinfection-san-antonio/' },
   { name: 'Initial deep cleaning', href: '/our-services/' },
   { name: 'Carpet steam cleaning', href: '/our-services/' },

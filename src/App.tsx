@@ -33,6 +33,7 @@ const About = React.lazy(() => import('./pages/About').then(m => ({ default: m.A
 const Testimonials = React.lazy(() => import('./pages/Testimonials').then(m => ({ default: m.Testimonials })));
 const PaymentOptions = React.lazy(() => import('./pages/PaymentOptions').then(m => ({ default: m.PaymentOptions })));
 const ServiceAreas = React.lazy(() => import('./pages/ServiceAreas').then(m => ({ default: m.ServiceAreas })));
+const NewServicePage = React.lazy(() => import('./pages/NewServicePage').then(m => ({ default: m.NewServicePage })));
 const ServiceLandingPage = React.lazy(() => import('./components/ServiceLandingPage'));
 
 const LANDING_SLUG_MAP: Record<string, string> = {
@@ -63,13 +64,15 @@ export default function App() {
     return 'deep-kitchen';
   });
 
-  const [currentRoute, setCurrentRoute] = useState<'home' | 'services' | 'contact' | 'about' | 'testimonials' | 'payment' | 'landing' | 'areas'>(() => {
+  const [currentRoute, setCurrentRoute] = useState<'home' | 'services' | 'contact' | 'about' | 'testimonials' | 'payment' | 'landing' | 'areas' | 'move-in' | 'airbnb'>(() => {
     if (typeof window !== 'undefined') {
       const path = window.location.pathname.toLowerCase();
       const hash = window.location.hash.toLowerCase();
       const landingMatch = getLandingServiceIdFromPath(path);
       if (landingMatch) return 'landing';
       if (/^\/service-areas\/?$/.test(path)) return 'areas';
+      if (/^\/move-in-cleaning-san-antonio\/?$/.test(path)) return 'move-in';
+      if (/^\/airbnb-turnover-cleaning-san-antonio\/?$/.test(path)) return 'airbnb';
 
       if (path === '/services' || path === '/services/' || path === '/our-services' || path === '/our-services/' || hash === '#/services' || hash === '#services' || hash === '#our-services') {
         return 'services';
@@ -198,6 +201,10 @@ export default function App() {
         setCurrentRoute('landing');
       } else if (/^\/service-areas\/?$/.test(path)) {
         setCurrentRoute('areas');
+      } else if (/^\/move-in-cleaning-san-antonio\/?$/.test(path)) {
+        setCurrentRoute('move-in');
+      } else if (/^\/airbnb-turnover-cleaning-san-antonio\/?$/.test(path)) {
+        setCurrentRoute('airbnb');
       } else if (path === '/services' || path === '/services/' || path === '/our-services' || path === '/our-services/' || hash === '#/services' || hash === '#services' || hash === '#our-services') {
         setCurrentRoute('services');
       } else if (path === '/contact' || path === '/contact/' || path === '/contact-us' || path === '/contact-us/' || hash === '#/contact' || hash === '#contact' || hash === '#contact-us') {
@@ -291,7 +298,18 @@ export default function App() {
         {/* Main Content Area with responsive top offset for fixed navbar & multi-line mobile announcement bar */}
         <div className="w-full pt-[140px] sm:pt-[136px] md:pt-[136px] flex flex-col items-center">
           <Suspense fallback={<div className="w-full min-h-[60vh] flex items-center justify-center"><div className="animate-pulse text-[#051A24]/40 font-heading text-lg">Loading...</div></div>}>
-          {currentRoute === 'areas' ? (
+          {currentRoute === 'move-in' || currentRoute === 'airbnb' ? (
+            <NewServicePage
+              pageId={currentRoute}
+              onNavigateServices={() => navigateTo('services')}
+              onNavigateContact={() => navigateTo('contact')}
+              onNavigateAbout={() => navigateTo('about')}
+              onNavigateTestimonials={() => navigateTo('testimonials')}
+              onOpenEstimate={handleOpenEstimate}
+              onOpenPhotos={() => setInfoModalType('photos')}
+              onOpenPayment={() => navigateTo('payment')}
+            />
+          ) : currentRoute === 'areas' ? (
             <ServiceAreas
               onNavigateHome={() => navigateTo('home')}
               onNavigateServices={() => navigateTo('services')}

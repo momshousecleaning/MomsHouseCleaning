@@ -158,6 +158,18 @@ export const Footer: React.FC<FooterProps> = ({
               Stone Oak Move-Out Clean
             </a>
             <a
+              href="/move-in-cleaning-san-antonio/"
+              className="text-left text-sm text-[#051A24] hover:text-blue-700 transition-colors font-medium"
+            >
+              Move-In Cleaning
+            </a>
+            <a
+              href="/airbnb-turnover-cleaning-san-antonio/"
+              className="text-left text-sm text-[#051A24] hover:text-blue-700 transition-colors font-medium"
+            >
+              Airbnb Turnover
+            </a>
+            <a
               href="/recurring-maid-service-bexar-county/"
               className="text-left text-sm text-[#051A24] hover:text-blue-700 transition-colors font-medium"
             >
