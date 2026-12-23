@@ -762,13 +762,13 @@ export default function ServiceLandingPage({
           <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-mono font-bold uppercase tracking-wider mb-3 border border-emerald-500/30">
               <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-              <span>Verified Client Feedback</span>
+              <span>From Our Google Profile</span>
             </div>
             <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl text-white tracking-tight mb-2">
-              Bexar County 5-Star Reviews
+              Google Reviews
             </h2>
             <p className="font-body text-slate-300 text-sm sm:text-base">
-              Real feedback from homeowners in Stone Oak, Alamo Heights, and across San Antonio.
+              Reviews our customers left on Google.
             </p>
           </div>
 
@@ -802,7 +802,7 @@ export default function ServiceLandingPage({
                   </div>
                   <div className="flex items-center gap-1 text-[11px] text-emerald-400 font-semibold bg-emerald-950/80 border border-emerald-800/40 px-2 py-0.5 rounded-full">
                     <CheckCircle2 className="w-3 h-3" />
-                    <span>Verified</span>
+                    <span>Google</span>
                   </div>
                 </div>
               </div>

@@ -243,30 +243,30 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     reviews: [
       {
         id: 'k1',
-        name: 'Elena Rostova',
-        location: 'Stone Oak, San Antonio, TX',
+        name: "Luis Frias",
+        location: 'Google review',
         rating: 5,
-        date: '3 days ago',
-        comment: 'My stove hood and oven interior look brand new! The Mom’s House Cleaning team removed years of baked-on grease in under 2 hours. Worth every penny!',
-        serviceTag: 'Deep Kitchen Cleaning'
+        date: '',
+        comment: "Very good service and attention to detail. Very happy and will use their services again in the future.",
+        serviceTag: 'Customer review'
       },
       {
         id: 'k2',
-        name: 'Marcus Vance',
-        location: 'Alamo Heights, San Antonio, TX',
+        name: "Florence Harrington",
+        location: 'Google review',
         rating: 5,
-        date: '1 week ago',
-        comment: 'Living in Bexar County, hard water around the kitchen sink was a nightmare until Glen & Lisa’s crew worked their magic. Unbelievable before and after results.',
-        serviceTag: 'Deep Kitchen Cleaning'
+        date: '',
+        comment: "Very detail oriented",
+        serviceTag: 'Customer review'
       },
       {
         id: 'k3',
-        name: 'Sophia Martinez',
-        location: 'The Dominion, TX',
+        name: "Donald Anders",
+        location: 'Google review',
         rating: 5,
-        date: '2 weeks ago',
-        comment: 'Mom\'s House Cleaning gave us total peace of mind. The granite countertop polish left zero streaks. I immediately signed up for bi-weekly kitchen visits!',
-        serviceTag: 'Deep Kitchen Cleaning'
+        date: '',
+        comment: "Great team! Always available when I call last minute or not. I have had no issues.",
+        serviceTag: 'Customer review'
       }
     ]
   },
@@ -275,10 +275,10 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     slug: 'move-out-cleaning-stone-oak',
     serviceTitle: 'Move-Out & Make-Ready Clean in Stone Oak & San Antonio',
     shortTitle: 'Move-Out Clean',
-    tagline: 'Guarantee 100% of your security deposit refund or prepare your property for sale with our commercial landlord-approved make-ready standard.',
-    metaDescription: '100% Guaranteed Move-Out and Make-Ready Cleaning in Stone Oak & San Antonio. Full interior cabinet, baseboard, appliance, and window frame detailing for renters and realtors.',
+    tagline: 'Get your rental ready to hand back, or your property ready to sell, with our detailed make-ready cleaning.',
+    metaDescription: 'Move-Out and Make-Ready Cleaning in Stone Oak & San Antonio. Full interior cabinet, baseboard, appliance, and window frame detailing for renters and realtors.',
     badgeText: 'Landlord & Property Manager Approved Standard',
-    heroHighlight: '100% Security Deposit Return Guarantee',
+    heroHighlight: '24-Hour Re-Clean Policy',
     beforeImage: moveOutBeforeImg,
     afterImage: moveOutAfterImg,
     beforeLabel: 'Before: Vacated & Dusty',
@@ -380,14 +380,14 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
       },
       {
         stepNumber: 5,
-        title: 'Deposit Protection Guarantee',
-        description: 'If your property manager flags any cleaning item on your final walkthrough, our team returns within 24 hours to re-clean it free of charge.'
+        title: '24-Hour Re-Clean Policy',
+        description: 'We promptly re-clean anything missed with 24-hour notice.'
       }
     ],
     faqs: [
       {
-        question: 'Does your move-out cleaning guarantee I will get my security deposit back?',
-        answer: 'Yes! We follow the rigorous Texas Apartment Association and local San Antonio property management standards. If your landlord flags any cleaning item, we return within 24 hours to rectify it at no extra cost.'
+        question: 'What if something is missed on my move-out cleaning?',
+        answer: 'We promptly re-clean anything missed with 24-hour notice. Deposit decisions are made by your landlord or property manager.'
       },
       {
         question: 'Does the home need to be completely empty before the cleaning?',
@@ -411,7 +411,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     localKeywords: [
       'Stone Oak Move Out Cleaning',
       'San Antonio Make Ready Cleaning',
-      'Bexar County Deposit Refund Clean',
+      'Bexar County Move-Out Clean',
       'Sonterra House Cleaning',
       'San Antonio Lease End Maid Service',
       'Shavano Park Move In Clean'
@@ -427,21 +427,21 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     reviews: [
       {
         id: 'm1',
-        name: 'David Reynolds',
-        location: 'Stone Oak, San Antonio, TX',
+        name: "John Dotson",
+        location: 'Google review',
         rating: 5,
-        date: '5 days ago',
-        comment: 'Got 100% of my $2,200 security deposit back without a single complaint from the leasing office. Mom’s House Cleaning made moving stress-free!',
-        serviceTag: 'Move-Out Cleaning'
+        date: '',
+        comment: "Mom\u2019s House Cleaning is an awesome company to work with! Second time using this service and it was affordable and convenient. Monica did a fantastic job cleaning up my daughter\u2019s empty apartment. It looked brand new again! Thank you for the great service!",
+        serviceTag: 'Customer review'
       },
       {
         id: 'm2',
-        name: 'Rachel Kincaid',
-        location: 'Castle Hills, TX',
+        name: "Amaree Marie",
+        location: 'Google review',
         rating: 5,
-        date: '2 weeks ago',
-        comment: 'We needed a same-day move-in clean for our home in Castle Hills. They responded within 60 seconds and sent a 3-person team that transformed the house.',
-        serviceTag: 'Move-Out Cleaning'
+        date: '',
+        comment: "I would recommend to any body, very professional , great price and they work in a timely manner. Will definitely be using them again .",
+        serviceTag: 'Customer review'
       }
     ]
   },
@@ -546,7 +546,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
       {
         stepNumber: 3,
         title: 'Eco-Friendly, Pet-Safe Formulas',
-        description: 'We use non-toxic, allergen-reducing, pet-safe supplies and hospital-grade HEPA filtration vacuums to preserve your indoor air quality.'
+        description: 'We use non-toxic, allergen-reducing, pet-safe supplies and HEPA filtration vacuums to preserve your indoor air quality.'
       },
       {
         stepNumber: 4,
@@ -602,21 +602,30 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     reviews: [
       {
         id: 'w1',
-        name: 'Christina Thorne',
-        location: 'San Antonio, TX',
+        name: "Ron Noble",
+        location: 'Google review',
         rating: 5,
-        date: 'Yesterday',
-        comment: 'Having the same crew come every two weeks gives me so much peace of mind. They know exactly how I like my master suite set up!',
-        serviceTag: 'Recurring Maid Service'
+        date: '',
+        comment: "We have been using Mom's for several years now, and have had no problems. The person who cleans our house is hardworking and takes their time. She lets us know when we need to buy a house cleaning product when it is getting low. Our house looks great after each cleaning. We have the house cleaned every other week.",
+        serviceTag: 'Customer review'
       },
       {
-        id: 'military',
-        name: 'Captain James Miller (Ret.)',
-        location: 'Medical Center, San Antonio, TX',
+        id: 'w2',
+        name: "Denise Ivone",
+        location: 'Google review',
         rating: 5,
-        date: '4 days ago',
-        comment: 'Military discount was applied instantly. The staff is punctual, respectful, and thorough. Highly recommended for San Antonio veterans!',
-        serviceTag: 'Recurring Maid Service'
+        date: '',
+        comment: "Our current Cleaner Monica is great! She really cleans and takes time where it is needed.",
+        serviceTag: 'Customer review'
+      },
+      {
+        id: 'w3',
+        name: "John Evans",
+        location: 'Google review',
+        rating: 5,
+        date: '',
+        comment: "I've used Mom's Housecleaning for years with good results. Julia and Wendy came out this week and just did an outstanding job in a couple of hours. Keep up the excellent work!",
+        serviceTag: 'Customer review'
       }
     ]
   },
@@ -653,7 +662,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
           'Interior bowl hard water mineral ring removal with non-scratch eco agents',
           'Exterior porcelain tank, seat hinges, base & behind-toilet floor steam sanitation',
           'Flush handle, bidet attachments & toilet roll holder disinfected',
-          'Hospital-grade sanitizing wipe-down targeting 99.9% of bathroom bacteria'
+          'Sanitizing wipe-down of bathroom surfaces'
         ]
       },
       {
@@ -695,7 +704,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
       {
         id: 'b-gal-3',
         title: 'Guest Restroom Deep Sanitization',
-        description: 'Complete porcelain descaling and hospital-grade sanitization in Stone Oak.',
+        description: 'Complete porcelain descaling and sanitization in Stone Oak.',
         image: guestRestroomImg,
         tag: 'Guest Restroom'
       },
@@ -731,7 +740,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
       {
         stepNumber: 5,
         title: 'Final Hygiene Verification',
-        description: 'Every porcelain surface, mirror edge, and corner tile is inspected to ensure a hospital-clean, spa-like atmosphere.'
+        description: 'Every porcelain surface, mirror edge, and corner tile is inspected to ensure a clean, spa-like atmosphere.'
       }
     ],
     faqs: [
@@ -741,7 +750,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
       },
       {
         question: 'Do you use harsh bleach that leaves strong chemical fumes?',
-        answer: 'No. We rely on hospital-grade, eco-friendly sanitizers and high-temperature 220°F steam that destroys 99.9% of bacteria and soap scum without caustic bleach fumes.'
+        answer: 'No. We use eco-friendly sanitizers and high-temperature steam to cut through soap scum without caustic bleach fumes.'
       },
       {
         question: 'Can I add bathroom steam disinfection to my regular cleaning visit?',
@@ -776,21 +785,21 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     reviews: [
       {
         id: 'b1',
-        name: 'Dr. Anita Patel',
-        location: 'Medical Center, San Antonio, TX',
+        name: "Tanya",
+        location: 'Google review',
         rating: 5,
-        date: '1 week ago',
-        comment: 'I thought my glass shower doors were permanently ruined by hard water. Mom’s House Cleaning made them literally invisible again! Simply incredible.',
-        serviceTag: 'Bathroom Disinfection'
+        date: '',
+        comment: "I have used this company twice so far and plan on using them again. The communication is great and it\u2019s easy to set up a time. The price is affordable especially compared to other companies. I just had a cleaning done a few days ago and my home looks and smells great and I do need to mention I have a dog and you wouldn\u2019t even know it. I\u2019m very happy with the service and the professionalism.",
+        serviceTag: 'Customer review'
       },
       {
         id: 'b2',
-        name: 'Carlos Mendez',
-        location: 'Stone Oak, TX',
+        name: "M M",
+        location: 'Google review',
         rating: 5,
-        date: '3 weeks ago',
-        comment: 'Tile grout in the master bath looks like the day we moved in. Fast, courteous Mom\'s crew that took great care of our home.',
-        serviceTag: 'Bathroom Disinfection'
+        date: '',
+        comment: "All I can say is WOW this company has some amazing people working for them they are kind and courteous and very efficient, they work with your schedule . I wouldn't go with any other company. Thank you guys for doing a great job every time.",
+        serviceTag: 'Customer review'
       }
     ]
   }

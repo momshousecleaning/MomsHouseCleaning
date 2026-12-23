@@ -678,7 +678,7 @@ export const Services: React.FC<ServicesPageProps> = ({
                   Move-Out Make-Ready
                 </h3>
                 <p className="text-xs text-slate-400 leading-relaxed mb-4">
-                  100% deposit return standard for tenants, landlords, and real estate listings.
+                  Detailed cleaning for tenants, landlords, and real estate listings.
                 </p>
               </div>
               <span className="text-xs font-bold text-emerald-400 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">

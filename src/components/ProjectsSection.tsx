@@ -47,7 +47,7 @@ const PROJECTS: ProjectItemData[] = [
     id: 'project-bathroom-turnover',
     category: 'Sanitization & Bath',
     title: 'Bathroom Detailing & Sanitization',
-    description: 'Hospital-grade sanitization of glass enclosures, grout, tile, and vanities.',
+    description: 'Sanitization of glass enclosures, grout, tile, and vanities.',
     image: sparklingBathImg,
     alt: 'Sparkling sanitized residential restroom and polished countertops in San Antonio home',
   },
