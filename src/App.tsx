@@ -6,7 +6,6 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { HelmetProvider, Helmet } from 'react-helmet-async';
 import Lenis from '@studio-freight/lenis';
-import { GlobalCursorTrail } from './components/GlobalCursorTrail';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AudioCommercialsSection } from './components/AudioCommercialsSection';
@@ -285,8 +284,6 @@ export default function App() {
   return (
     <HelmetProvider>
       <div className="min-h-screen w-full bg-[#F4F9FF] text-[#051A24] flex flex-col items-center relative overflow-x-hidden selection:bg-[#051A24] selection:text-white font-body">
-        {/* GLOBAL FLOATING CURSOR TRAIL PHYSICS */}
-        <GlobalCursorTrail />
 
         {/* 0. FIXED DYNAMIC GLASSMORPHISM NAVBAR */}
         <Navbar 
