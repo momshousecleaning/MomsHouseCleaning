@@ -154,7 +154,7 @@ export const ProjectsSection: React.FC = () => {
             Real Work from San Antonio Homes
           </h2>
           <p className="text-base md:text-lg text-slate-800 leading-relaxed font-normal">
-            Take a look at authentic results delivered by our background-checked, 100% W-2 cleaning specialists.
+            Take a look at authentic results delivered by our background-checked cleaning specialists.
           </p>
         </div>
 

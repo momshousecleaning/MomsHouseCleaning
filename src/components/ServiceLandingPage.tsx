@@ -332,10 +332,6 @@ export default function ServiceLandingPage({
           {/* Trust Value Badges Grid */}
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm font-semibold text-slate-700 mb-6">
             <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-2xs">
-              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>100% W-2 Employees</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-2xs">
               <Clock className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>60-Sec Speed-to-Lead</span>
             </span>
@@ -527,7 +523,7 @@ export default function ServiceLandingPage({
               How Our {currentService.shortTitle} Service Works
             </h2>
             <p className="font-body text-sm sm:text-base text-slate-600">
-              Standardized white-glove procedures carried out by our trained, insured W-2 crew.
+              Standardized white-glove procedures carried out by our trained, insured crew.
             </p>
           </div>
 

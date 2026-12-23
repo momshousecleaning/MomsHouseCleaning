@@ -698,7 +698,7 @@ export const Services: React.FC<ServicesPageProps> = ({
                   Recurring Maid Service
                 </h3>
                 <p className="text-xs text-slate-400 leading-relaxed mb-4">
-                  Weekly, bi-weekly, or monthly visits with your dedicated 100% W-2 cleaning crew.
+                  Weekly, bi-weekly, or monthly visits with your dedicated cleaning crew.
                 </p>
               </div>
               <span className="text-xs font-bold text-emerald-400 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">

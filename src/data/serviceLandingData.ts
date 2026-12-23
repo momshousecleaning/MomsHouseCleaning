@@ -90,7 +90,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     slug: 'deep-kitchen-cleaning-san-antonio',
     serviceTitle: 'Deep Kitchen Cleaning & Degreasing in San Antonio',
     shortTitle: 'Deep Kitchen',
-    tagline: 'Eliminate years of baked-on grease, carbonized stovetop grime, and tough Texas hard water scale with our 100% W-2 employee crew.',
+    tagline: 'Eliminate years of baked-on grease, carbonized stovetop grime, and tough Texas hard water scale with our crew.',
     metaDescription: 'San Antonio’s premier deep kitchen cleaning and heavy degreasing service. Oven interior scrub, range hood ventilation, refrigerator sanitization, and polished granite countertops.',
     badgeText: 'Most Requested Kitchen Service in Stone Oak & San Antonio',
     heroHighlight: 'Commercial-Grade Degreasing & Food-Safe Polish',
@@ -210,7 +210,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
       },
       {
         question: 'How long does a deep kitchen cleaning typically take?',
-        answer: 'Most standard residential kitchens take between 2 to 3.5 hours depending on kitchen square footage, oven carbonization level, and cooktop configuration. Our coordinated 2-person W-2 team works efficiently.'
+        answer: 'Most standard residential kitchens take between 2 to 3.5 hours depending on kitchen square footage, oven carbonization level, and cooktop configuration. Our coordinated 2-person team works efficiently.'
       },
       {
         question: 'What do I need to prepare before your cleaning crew arrives?',
@@ -220,7 +220,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     seoHeading: 'San Antonio’s #1 Rated Deep Kitchen Cleaning Service in Bexar County',
     seoParagraphs: [
       'At Mom’s House Cleaning, we understand that the kitchen is the heart of every San Antonio home. From historic homes in Alamo Heights to modern estates in Stone Oak and the Dominion, culinary spaces endure heavy oil splatter, hard water mineral scale, and daily wear.',
-      'Our 100% W-2 employee team brings eco-friendly, food-safe cleaning agents specifically formulated to eliminate Texas hard water scale without etching fine natural stones like granite or quartz. Whether preparing your home in Bexar County for hosting, or needing a deep post-holiday reset, our speed-to-lead team responds within 60 seconds during business hours.',
+      'Our team brings eco-friendly, food-safe cleaning agents specifically formulated to eliminate Texas hard water scale without etching fine natural stones like granite or quartz. Whether preparing your home in Bexar County for hosting, or needing a deep post-holiday reset, our speed-to-lead team responds within 60 seconds during business hours.',
       'We proudly service all neighborhoods across San Antonio including Stone Oak, Helotes, Castle Hills, Alamo Heights, Medical Center, Hollywood Park, and surrounding Bexar County communities with a 100% satisfaction guarantee.'
     ],
     localKeywords: [
@@ -405,7 +405,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     seoHeading: 'Stone Oak & San Antonio Move-Out Make-Ready Specialists',
     seoParagraphs: [
       'Transitioning out of a home or apartment in Stone Oak, Sonterra, or greater San Antonio should be exciting—not exhausting. Property managers and landlords across Bexar County enforce strict move-out checklists before releasing security deposits.',
-      'Mom’s House Cleaning has specialized in Stone Oak move-out cleans since 1999. Our staff is 100% W-2 employed, fully background-checked, insured, and trained on commercial landlord standards. We clean inside every drawer, behind appliances, and down every baseboard.',
+      'Mom’s House Cleaning has specialized in Stone Oak move-out cleans since 1999. Our staff is fully background-checked, insured, and trained on commercial landlord standards. We clean inside every drawer, behind appliances, and down every baseboard.',
       'If your landlord flags any cleaning item on your move-out inspection, our speed-to-lead team returns within 24 hours to re-clean the flagged area free of charge.'
     ],
     localKeywords: [
@@ -450,7 +450,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     slug: 'recurring-maid-service-bexar-county',
     serviceTitle: 'Recurring Whole Home Maid Service in Bexar County',
     shortTitle: 'Recurring Maid',
-    tagline: 'Maintain a healthy sanctuary with weekly, bi-weekly, or monthly visits by the same dedicated, friendly W-2 crew.',
+    tagline: 'Maintain a healthy sanctuary with weekly, bi-weekly, or monthly visits by the same dedicated, friendly crew.',
     metaDescription: 'Top-Rated Recurring Maid Service in Bexar County, San Antonio, Stone Oak & Alamo Heights. Weekly, bi-weekly, and monthly eco-friendly housekeeping.',
     badgeText: 'Save Up To 20% On Recurring Maintenance Schedules',
     heroHighlight: 'Same Dedicated Cleaning Crew Every Visit',
@@ -536,7 +536,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
       {
         stepNumber: 1,
         title: 'Consistent Crew Assignment',
-        description: 'You are matched with the same dedicated, background-checked W-2 team members who learn your home’s exact layout and preferences.'
+        description: 'You are matched with the same dedicated, background-checked team members who learn your home’s exact layout and preferences.'
       },
       {
         stepNumber: 2,
@@ -562,7 +562,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     faqs: [
       {
         question: 'Will I have the same cleaning team every visit?',
-        answer: 'Yes! We believe consistency is key to a superior cleaning experience. We assign the same dedicated W-2 cleaning crew to your home for every scheduled visit.'
+        answer: 'Yes! We believe consistency is key to a superior cleaning experience. We assign the same dedicated cleaning crew to your home for every scheduled visit.'
       },
       {
         question: 'What if I need to skip or reschedule a cleaning day?',
@@ -580,7 +580,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     seoHeading: 'Bexar County’s Preferred Recurring Home Care Team',
     seoParagraphs: [
       'Finding a consistent house cleaning service in Bexar County can feel challenging. Many companies rotate untrained contractors through your private home. At Mom’s House Cleaning, we do things differently.',
-      'We assign a dedicated team of 100% W-2 employees to your home, so you see familiar, friendly faces every visit. Our eco-friendly cleaning supplies are tough on dirt yet safe for pets and children across San Antonio, Stone Oak, and Alamo Heights.',
+      'We assign a dedicated team to your home, so you see familiar, friendly faces every visit. Our eco-friendly cleaning supplies are tough on dirt yet safe for pets and children across San Antonio, Stone Oak, and Alamo Heights.',
       'Flexible scheduling with zero lock-in contracts: pause, reschedule, or adjust your recurring service frequency anytime via text or phone with our 24/7 client portal.'
     ],
     localKeywords: [

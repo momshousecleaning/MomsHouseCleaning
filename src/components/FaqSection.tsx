@@ -17,9 +17,9 @@ const FAQS: FaqItem[] = [
     answer: "Mom's House Cleaning proudly services residential homes across San Antonio, Bexar County, and surrounding nearby Texas communities.",
   },
   {
-    id: 'faq-licensed-insured',
-    question: 'Are your house cleaning services licensed and insured?',
-    answer: "Yes, Mom's House Cleaning is fully licensed, bonded, and insured for complete client protection, and officially registered with Bexar County.",
+    id: 'faq-insured',
+    question: 'Are your house cleaning services insured?',
+    answer: "Yes, Mom's House Cleaning is fully bonded and insured for complete client protection, and officially registered with Bexar County.",
   },
   {
     id: 'faq-move-out',

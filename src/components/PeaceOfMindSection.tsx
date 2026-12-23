@@ -7,7 +7,7 @@ import logo03 from '../images/texas-best-cleaning-service-winner-2024.webp';
 import logo04 from '../images/san-antonio-best-cleaning-service-winner-2024.webp';
 
 const PEACE_OF_MIND_ITEMS = [
-  'Fully licensed, bonded, and insured for your protection.',
+  'Fully bonded and insured for your protection.',
   'Officially registered with Bexar County, Texas.',
   'Angie Certified with verified customer reviews.',
   'Professional local references available upon request.',
@@ -95,7 +95,7 @@ export const PeaceOfMindSection: React.FC = () => {
               Full Protection Standards
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-body">
-              Fully licensed, bonded, insured, and registered with Bexar County for complete homeowner security.
+              Fully bonded, insured, and registered with Bexar County for complete homeowner security.
             </p>
             <div className="mt-4 flex items-center gap-2 text-xs font-mono text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full w-fit font-semibold">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
