@@ -86,7 +86,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
               Payment Options
             </h2>
             <p className="text-sm text-[#273C46] mb-6">
-              We never charge surprise fees. You only pay after your cleaning is completed to your 100% satisfaction.
+              We never charge surprise fees. You only pay after your cleaning is completed to your 100% satisfaction. Tell us within 24 hours and we will re-clean anything missed.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
               <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200/70">

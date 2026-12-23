@@ -110,20 +110,20 @@ export const About: React.FC<AboutPageProps> = ({
         <title>About Mom's House Cleaning | Trusted San Antonio Maids Since 1999</title>
         <meta
           name="description"
-          content="Family-owned and operated in San Antonio, TX since 1999. Bonded and insured residential cleaning professionals with a 100% satisfaction guarantee."
+          content="Family-owned and operated in San Antonio, TX since 1999. Bonded and insured residential cleaning professionals with a 100% satisfaction guarantee: we re-clean anything missed with 24-hour notice."
         />
         <link rel="canonical" href="https://www.momshousecleaning.com/about/" />
         <meta property="og:title" content="About Mom's House Cleaning | Trusted San Antonio Maids Since 1999" />
         <meta
           property="og:description"
-          content="Family-owned and operated in San Antonio, TX since 1999. Bonded and insured residential cleaning professionals with a 100% satisfaction guarantee."
+          content="Family-owned and operated in San Antonio, TX since 1999. Bonded and insured residential cleaning professionals with a 100% satisfaction guarantee: we re-clean anything missed with 24-hour notice."
         />
         <meta property="og:url" content="https://www.momshousecleaning.com/about/" />
         <meta property="og:type" content="website" />
         <meta name="twitter:title" content="About Mom's House Cleaning | Trusted San Antonio Maids Since 1999" />
         <meta
           name="twitter:description"
-          content="Family-owned and operated in San Antonio, TX since 1999. Bonded and insured residential cleaning professionals with a 100% satisfaction guarantee."
+          content="Family-owned and operated in San Antonio, TX since 1999. Bonded and insured residential cleaning professionals with a 100% satisfaction guarantee: we re-clean anything missed with 24-hour notice."
         />
       </Helmet>
 

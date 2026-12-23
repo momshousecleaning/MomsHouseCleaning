@@ -221,7 +221,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     seoParagraphs: [
       'At Mom’s House Cleaning, we understand that the kitchen is the heart of every San Antonio home. From historic homes in Alamo Heights to modern estates in Stone Oak and the Dominion, culinary spaces endure heavy oil splatter, hard water mineral scale, and daily wear.',
       'Our team brings eco-friendly, food-safe cleaning agents specifically formulated to eliminate Texas hard water scale without etching fine natural stones like granite or quartz. Whether preparing your home in Bexar County for hosting, or needing a deep post-holiday reset, our speed-to-lead team responds within 60 seconds during business hours.',
-      'We proudly service all neighborhoods across San Antonio including Stone Oak, Helotes, Castle Hills, Alamo Heights, Medical Center, Hollywood Park, and surrounding Bexar County communities with a 100% satisfaction guarantee.'
+      'We proudly service all neighborhoods across San Antonio including Stone Oak, Helotes, Castle Hills, Alamo Heights, Medical Center, Hollywood Park, and surrounding Bexar County communities with a 100% satisfaction guarantee. Tell us within 24 hours and we will re-clean anything missed.'
     ],
     localKeywords: [
       'San Antonio Kitchen Cleaning',

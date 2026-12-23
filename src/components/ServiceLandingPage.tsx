@@ -341,7 +341,7 @@ export default function ServiceLandingPage({
             </span>
             <span className="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-2xs">
               <Star className="w-4 h-4 fill-amber-400 text-amber-400 shrink-0" />
-              <span>4.9 Star Rating (150+ Reviews)</span>
+              <span>87 five-star Google reviews</span>
             </span>
           </div>
 

@@ -410,7 +410,6 @@ export const Contact: React.FC<ContactPageProps> = ({
                 className="flex items-center gap-1.5 py-1 px-2.5 rounded-full bg-red-50 hover:bg-red-100 text-red-700 transition-colors border border-red-200"
               >
                 <span className="font-bold text-xs uppercase font-mono">Yelp</span>
-                <span className="text-xs font-semibold">★ 4.9</span>
               </a>
 
               {/* Nextdoor */}

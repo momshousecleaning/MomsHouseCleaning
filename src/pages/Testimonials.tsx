@@ -51,23 +51,11 @@ export const TESTIMONIALS_SCHEMA = {
     'addressRegion': 'TX',
     'addressCountry': 'US',
   },
-  'aggregateRating': {
-    '@type': 'AggregateRating',
-    'ratingValue': '4.9',
-    'reviewCount': '150',
-    'bestRating': '5',
-    'worstRating': '1',
-  },
   'review': testimonialsData.slice(0, 10).map((t) => ({
     '@type': 'Review',
     'author': {
       '@type': 'Person',
       'name': t.name,
-    },
-    'reviewRating': {
-      '@type': 'Rating',
-      'ratingValue': '5',
-      'bestRating': '5',
     },
     'reviewBody': t.text,
   })),
@@ -145,7 +133,7 @@ export const Testimonials: React.FC<TestimonialsPageProps> = ({
         </button>
 
         <span className="text-xs font-mono text-[#051A24]/60 uppercase tracking-widest hidden sm:inline-block">
-          San Antonio, TX • 100% Verified Reviews
+          San Antonio, TX • Customer Reviews
         </span>
       </div>
 
