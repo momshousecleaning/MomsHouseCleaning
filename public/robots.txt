@@ -3,23 +3,6 @@ Allow: /
 Allow: /*.css$
 Allow: /*.js$
 
-# Disallow legacy spam parameters from past WordPress compromise
-Disallow: /*?u=*
-Disallow: /*?p=*
-
-# Disallow legacy auto-translation paths
-Disallow: /de/
-Disallow: /tr/
-Disallow: /sv/
-Disallow: /zh/
-Disallow: /pl/
-Disallow: /pt/
-Disallow: /fr/
-Disallow: /fi/
-Disallow: /es/
-Disallow: /no/
-Disallow: /nl/
-
 # Disallow legacy index endpoints
 Disallow: /index.php
 Disallow: /index.jsp
