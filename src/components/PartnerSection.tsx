@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   RealisticSparklesIcon,
   RealisticPlayIcon,
@@ -56,6 +56,20 @@ const VerticalVideoCard: React.FC<VerticalVideoCardProps> = ({ video, index }) =
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [isMuted, setIsMuted] = useState<boolean>(true);
 
+  // Download and play each video only once it is near the screen
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        el.play().catch(() => setIsPlaying(false));
+        io.disconnect();
+      }
+    }, { rootMargin: '200px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   const togglePlay = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!videoRef.current) return;
@@ -84,11 +98,10 @@ const VerticalVideoCard: React.FC<VerticalVideoCardProps> = ({ video, index }) =
       <video
         ref={videoRef}
         src={video.url}
-        autoPlay
         loop
         muted={isMuted}
         playsInline
-        preload="metadata"
+        preload="none"
         onClick={togglePlay}
         className="absolute inset-0 w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform duration-700 ease-out"
       />
@@ -201,7 +214,7 @@ export const PartnerSection: React.FC = () => {
             className="group flex items-center gap-4 bg-white text-[#051A24] hover:bg-slate-100 pl-2 pr-8 py-2.5 rounded-full shadow-2xl border border-white/30 transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
           >
             <div className="relative">
-              <img
+              <img loading="lazy"
                 src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&h=200&q=80"
                 alt="Friendly cleaner specialist"
                 width={48}

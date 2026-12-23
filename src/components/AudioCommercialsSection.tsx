@@ -85,7 +85,7 @@ const AudioCard: React.FC<AudioCardProps> = ({
         <audio
           ref={audioRef}
           crossOrigin="anonymous"
-          src={audioSrc || 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'}
+          src={audioSrc}
           onEnded={() => setIsPlaying(false)}
           onPause={() => setIsPlaying(false)}
           onPlay={handlePlay}

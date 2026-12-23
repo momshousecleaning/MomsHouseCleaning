@@ -30,6 +30,17 @@ const swap = (html, pattern, value) => {
   return html.replace(pattern, (_, a, b) => a + value + b);
 };
 
+// Short names for each page's menu path (breadcrumb)
+const crumbs = (name, url) => JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name, item: url },
+  ],
+});
+const LD = (type) => new RegExp(`\\s*<script type="application/ld\\+json" data-static>(?:(?!</script>)[\\s\\S])*?"@type": "${type}"[\\s\\S]*?</script>`);
+
 for (const [slug, title, description] of PAGES) {
   const url = `${SITE}/${slug}/`;
   const t = esc(title);
@@ -43,6 +54,13 @@ for (const [slug, title, description] of PAGES) {
   html = swap(html, /(<meta property="og:url" data-static content=")[^"]*(")/, url);
   html = swap(html, /(<meta name="twitter:title" data-static content=")[^"]*(")/, t);
   html = swap(html, /(<meta name="twitter:description" data-static content=")[^"]*(")/, d);
+  // The FAQ markup belongs to the homepage only; each page gets its own menu path
+  for (const type of ['FAQPage', 'BreadcrumbList']) {
+    if (!LD(type).test(html)) throw new Error(`prerender-head: no ${type} block`);
+    html = html.replace(LD(type), '');
+  }
+  const name = title.split(' | ')[0];
+  html = html.replace('</head>', `<script type="application/ld+json" data-static>${crumbs(name, url)}</script>\n</head>`);
   // The no-script copy should describe this page, not the homepage
   html = swap(html, /(<noscript>)[\s\S]*?(<\/noscript>)/,
     `<h1>${t}</h1><p>${d}</p><p><a href="/">Home</a> | <a href="/our-services/">Our Services</a> | <a href="/contact-us/">Contact Us</a> | <a href="tel:+12103808066">(210) 380-8066</a></p>`);

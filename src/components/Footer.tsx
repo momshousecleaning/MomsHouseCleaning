@@ -44,7 +44,7 @@ export const Footer: React.FC<FooterProps> = ({
             className="not-italic text-sm text-[#051A24]/85 flex flex-col gap-1 font-normal"
           >
             <a href="/" className="inline-block mb-1 group">
-              <img
+              <img loading="lazy"
                 src="/momshousecleaning_logo.webp"
                 alt="Mom's House Cleaning San Antonio logo"
                 width="180"

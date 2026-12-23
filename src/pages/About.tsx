@@ -21,7 +21,7 @@ interface AboutAudioPlayerProps {
   station: string;
   title: string;
   description: string;
-  audioSrc?: string;
+  audioSrc: string;
 }
 
 const AboutAudioPlayer: React.FC<AboutAudioPlayerProps> = ({
@@ -29,7 +29,7 @@ const AboutAudioPlayer: React.FC<AboutAudioPlayerProps> = ({
   station,
   title,
   description,
-  audioSrc = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+  audioSrc,
 }) => {
   return (
     <div
@@ -278,6 +278,7 @@ export const About: React.FC<AboutPageProps> = ({
             {/* Card 1 */}
             <AboutAudioPlayer
               id="audio-commercial-kslr"
+              audioSrc="https://res.cloudinary.com/jbblynim/video/upload/v1788279801/moms2_ps3ybe.mp3"
               station="KSLR 630 AM • Christian Radio"
               title="Official Radio Commercial"
               description="Here is a Mom's House Cleaning audio commercial that was on KSLR 630 AM Christian Radio:"
@@ -286,6 +287,7 @@ export const About: React.FC<AboutPageProps> = ({
             {/* Card 2 */}
             <AboutAudioPlayer
               id="audio-commercial-ktkr"
+              audioSrc="https://res.cloudinary.com/jbblynim/video/upload/v1788279792/moms_otdoap.mp3"
               station="KTKR 760 AM • Ticket Sports Radio"
               title="Anti-Drug Community Campaign"
               description="Here is a Mom's House Cleaning audio clip – It is an anti-drug campaign commercial that ran on KTKR 760 AM Ticket Sports Radio that Glen and Lisa helped sponsor."
