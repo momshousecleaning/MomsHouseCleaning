@@ -236,16 +236,16 @@ export default function ServiceLandingPage({
     <div className="bg-[#F8FAFC] text-[#051A24] min-h-screen flex flex-col items-center w-full relative overflow-x-hidden">
       {/* Route-Specific SEO Head Tags & Schema.org JSON-LD */}
       <Helmet>
-        <title>{`${currentService.serviceTitle} | Mom's House Cleaning San Antonio`}</title>
+        <title>{`${currentService.seoTitle} | Mom's House Cleaning`}</title>
         <meta name="description" content={currentService.metaDescription} />
         <link rel="canonical" href={`https://www.momshousecleaning.com/${currentService.slug}/`} />
-        <meta property="og:title" content={`${currentService.serviceTitle} | Mom's House Cleaning`} />
+        <meta property="og:title" content={`${currentService.seoTitle} | Mom's House Cleaning`} />
         <meta property="og:description" content={currentService.metaDescription} />
         <meta property="og:url" content={`https://www.momshousecleaning.com/${currentService.slug}/`} />
         <meta property="og:type" content="website" />
         <meta property="og:image" content={currentService.afterImage} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${currentService.serviceTitle} | Mom's House Cleaning`} />
+        <meta name="twitter:title" content={`${currentService.seoTitle} | Mom's House Cleaning`} />
         <meta name="twitter:description" content={currentService.metaDescription} />
         <meta name="twitter:image" content={currentService.afterImage} />
         <script type="application/ld+json">

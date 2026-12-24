@@ -30,6 +30,7 @@ const PAGES = {
   airbnb: {
     slug: 'airbnb-turnover-cleaning-san-antonio',
     title: 'Airbnb Turnover Cleaning in San Antonio',
+    seoTitle: 'Airbnb Cleaning San Antonio',
     description: 'Airbnb turnover cleaning in San Antonio: cleaning between guest stays and restocking supplies. Call (210) 380-8066.',
     intro: 'Get your rental ready for the next guest.',
     listTitle: 'What We Do',
@@ -73,7 +74,7 @@ export const NewServicePage: React.FC<Props> = ({
 }) => {
   const page = PAGES[pageId];
   const url = `https://www.momshousecleaning.com/${page.slug}/`;
-  const title = `${page.title} | Mom's House Cleaning`;
+  const title = `${page.seoTitle ?? page.title} | Mom's House Cleaning`;
 
   return (
     <div className="w-full flex flex-col items-center">

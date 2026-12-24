@@ -62,6 +62,7 @@ export interface ServiceLandingInfo {
   id: string;
   slug: string;
   serviceTitle: string;
+  seoTitle: string;
   shortTitle: string;
   tagline: string;
   metaDescription: string;
@@ -89,6 +90,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     id: 'deep-kitchen',
     slug: 'deep-kitchen-cleaning-san-antonio',
     serviceTitle: 'Deep Kitchen Cleaning & Degreasing in San Antonio',
+    seoTitle: 'Deep Kitchen Cleaning San Antonio',
     shortTitle: 'Deep Kitchen',
     tagline: 'Eliminate years of baked-on grease, carbonized stovetop grime, and tough Texas hard water scale with our crew.',
     metaDescription: 'San Antonio’s premier deep kitchen cleaning and heavy degreasing service. Oven interior scrub, range hood ventilation, refrigerator sanitization, and polished granite countertops.',
@@ -274,6 +276,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     id: 'move-out',
     slug: 'move-out-cleaning-stone-oak',
     serviceTitle: 'Move-Out & Make-Ready Clean in Stone Oak & San Antonio',
+    seoTitle: 'Move-Out Cleaning Stone Oak',
     shortTitle: 'Move-Out Clean',
     tagline: 'Get your rental ready to hand back, or your property ready to sell, with our detailed make-ready cleaning.',
     metaDescription: 'Move-Out and Make-Ready Cleaning in Stone Oak & San Antonio. Full interior cabinet, baseboard, appliance, and window frame detailing for renters and realtors.',
@@ -449,6 +452,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     id: 'whole-home',
     slug: 'recurring-maid-service-bexar-county',
     serviceTitle: 'Recurring Whole Home Maid Service in Bexar County',
+    seoTitle: 'Recurring Maid Service Bexar County',
     shortTitle: 'Recurring Maid',
     tagline: 'Maintain a healthy sanctuary with weekly, bi-weekly, or monthly visits by the same dedicated, friendly crew.',
     metaDescription: 'Top-Rated Recurring Maid Service in Bexar County, San Antonio, Stone Oak & Alamo Heights. Weekly, bi-weekly, and monthly eco-friendly housekeeping.',
@@ -633,6 +637,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     id: 'bathroom-sanitization',
     slug: 'bathroom-disinfection-san-antonio',
     serviceTitle: 'Bathroom Disinfection & Steam Descaling in San Antonio',
+    seoTitle: 'Bathroom Disinfection San Antonio',
     shortTitle: 'Bathroom Steam',
     tagline: 'Deep steam descaling of Texas hard water mineral crusts, stubborn soap scum, and germ-killing sanitization for spa-like bathrooms.',
     metaDescription: 'Professional Bathroom Disinfection and Steam Descaling in San Antonio & Bexar County. Soap scum removal, hard water descaling, mold prevention, tile grout restoration.',

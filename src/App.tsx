@@ -390,20 +390,20 @@ export default function App() {
             <>
               {/* Home Canonical & Meta Tags */}
               <Helmet>
-                <title>House Cleaning San Antonio & Bexar County | Mom's House Cleaning</title>
+                <title>House Cleaning San Antonio | Mom's House Cleaning</title>
                 <meta
                   name="description"
                   content="Maid service and deep cleaning in San Antonio and Bexar County since 1999: recurring, move-out, kitchen, bathroom, carpet and lawn. (210) 380-8066."
                 />
                 <link rel="canonical" href="https://www.momshousecleaning.com/" />
-                <meta property="og:title" content="House Cleaning San Antonio & Bexar County | Mom's House Cleaning" />
+                <meta property="og:title" content="House Cleaning San Antonio | Mom's House Cleaning" />
                 <meta
                   property="og:description"
                   content="Maid service and deep cleaning in San Antonio and Bexar County since 1999: recurring, move-out, kitchen, bathroom, carpet and lawn. (210) 380-8066."
                 />
                 <meta property="og:url" content="https://www.momshousecleaning.com/" />
                 <meta property="og:type" content="website" />
-                <meta name="twitter:title" content="House Cleaning San Antonio & Bexar County | Mom's House Cleaning" />
+                <meta name="twitter:title" content="House Cleaning San Antonio | Mom's House Cleaning" />
                 <meta
                   name="twitter:description"
                   content="Maid service and deep cleaning in San Antonio and Bexar County since 1999: recurring, move-out, kitchen, bathroom, carpet and lawn. (210) 380-8066."
