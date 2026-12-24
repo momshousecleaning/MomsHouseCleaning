@@ -24,7 +24,7 @@ const PAGES = {
     title: 'Move-In Cleaning in San Antonio',
     seoTitle: 'Move-In Cleaning San Antonio',
     description: 'Move-in cleaning in San Antonio. We clean inside cabinets, the fridge, oven and closets before your boxes arrive. Call (210) 380-8066.',
-    intro: 'Start in a clean home. We clean before your boxes arrive.',
+    intro: "Mom's House Cleaning does move-in cleaning in San Antonio before your boxes arrive. We are family owned since 1999, bonded and insured. We charge by the hour.",
     listTitle: 'What We Clean',
     items: [
       'Inside and outside of cabinets and drawers',
@@ -39,6 +39,7 @@ const PAGES = {
       ['Are you insured?', 'We are bonded and insured, and family owned since 1999.'],
       ['How is pricing set?', 'We charge by the hour and can work with any budget.'],
       ['Do the water and power need to be on?', 'Yes. Please have both on before we arrive.'],
+      ['What if something is missed?', 'We offer a 100% satisfaction guarantee, honored within 24 hours. Tell us and we’ll clean it again.'],
     ],
   },
   airbnb: {
@@ -46,7 +47,7 @@ const PAGES = {
     title: 'Airbnb Turnover Cleaning in San Antonio',
     seoTitle: 'Airbnb Turnover Cleaning San Antonio',
     description: 'Airbnb turnover cleaning in San Antonio: cleaning between guest stays and restocking supplies. Call (210) 380-8066.',
-    intro: 'Get your rental ready for the next guest.',
+    intro: "Mom's House Cleaning does Airbnb turnover cleaning in San Antonio, so your rental is ready for the next guest. We are family owned since 1999, bonded and insured. We charge by the hour.",
     listTitle: 'What We Do',
     items: [
       'Clean between guest stays',
@@ -59,6 +60,8 @@ const PAGES = {
       ['Do you wash linens?', 'No. We do not wash or dry linens.'],
       ['Who buys the restock supplies?', 'We purchase the restock supplies for you.'],
       ['Do I need a contract?', 'No contracts required.'],
+      ['How is pricing set?', 'We charge by the hour and can work with any budget. Estimates are free.'],
+      ['What if something is missed?', 'We offer a 100% satisfaction guarantee, honored within 24 hours. Tell us and we’ll clean it again.'],
     ],
   },
   'alamo-heights': {
@@ -66,7 +69,7 @@ const PAGES = {
     title: 'House Cleaning in Alamo Heights, TX',
     seoTitle: 'House Cleaning Alamo Heights TX',
     description: 'House cleaning in Alamo Heights, Terrell Hills and Olmos Park: recurring, kitchen, bathroom and move-out cleaning. Family owned. Call (210) 380-8066.',
-    intro: 'Family-owned since 1999. We clean homes in Alamo Heights, Terrell Hills and Olmos Park (78209 and 78212).',
+    intro: "Mom's House Cleaning cleans homes in Alamo Heights, Terrell Hills and Olmos Park (78209 and 78212). We are family owned since 1999, bonded and insured. We charge by the hour and estimates are free.",
     about: {
       title: 'For Older Homes and New Builds',
       text: 'Some Alamo Heights homes are about a century old, and others were just built. Tell us about your floors, counters and any surface that needs special care, and we’ll plan the cleaning around it.',
@@ -130,6 +133,14 @@ export const NewServicePage: React.FC<Props> = ({
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={page.description} />
       </Helmet>
+
+      <script type="application/ld+json">
+        {JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: page.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+        })}
+      </script>
 
       <section className="w-full max-w-3xl px-4 md:px-12 py-10 md:py-16 text-center flex flex-col items-center gap-4">
         <h1 className="font-heading text-3xl md:text-5xl font-semibold text-[#0D212C] tracking-tight">{page.title}</h1>

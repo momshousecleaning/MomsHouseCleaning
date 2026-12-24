@@ -65,6 +65,7 @@ export interface ServiceLandingInfo {
   seoTitle: string;
   shortTitle: string;
   tagline: string;
+  quickAnswer: string;
   metaDescription: string;
   badgeText: string;
   heroHighlight: string;
@@ -93,6 +94,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     seoTitle: 'Deep Kitchen Cleaning San Antonio',
     shortTitle: 'Deep Kitchen',
     tagline: 'Eliminate years of baked-on grease, carbonized stovetop grime, and tough Texas hard water scale with our crew.',
+    quickAnswer: "Mom's House Cleaning does deep kitchen cleaning in San Antonio, including the oven, range hood, refrigerator and countertops. We are family owned since 1999, bonded and insured. We charge by the hour and estimates are free. Call or text (210) 380-8066.",
     metaDescription: 'Deep kitchen cleaning in San Antonio: degreasing, oven interior, range hood, refrigerator sanitizing and granite countertops. Call (210) 380-8066.',
     badgeText: 'Most Requested Kitchen Service in Stone Oak & San Antonio',
     heroHighlight: 'Commercial-Grade Degreasing & Food-Safe Polish',
@@ -203,6 +205,14 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     ],
     faqs: [
       {
+        question: 'How do you charge for cleaning?',
+        answer: 'We charge by the hour and can work with any budget. Estimates are free.'
+      },
+      {
+        question: 'What if I am not satisfied?',
+        answer: 'We offer a 100% satisfaction guarantee, honored within 24 hours. Tell us what was missed and we will clean it again.'
+      },
+      {
         question: 'Do you clean inside the oven and refrigerator during a deep kitchen clean?',
         answer: 'Yes! Our deep kitchen cleaning includes full interior oven scrubbing, heating element detailing, and refrigerator shelf washing and door gasket sanitization.'
       },
@@ -279,6 +289,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     seoTitle: 'Move-Out Cleaning Stone Oak',
     shortTitle: 'Move-Out Clean',
     tagline: 'Get your rental ready to hand back, or your property ready to sell, with our detailed make-ready cleaning.',
+    quickAnswer: "Mom's House Cleaning does move-out cleaning in Stone Oak and San Antonio before you hand back the keys. We are family owned since 1999, bonded and insured. We charge by the hour and estimates are free. Call or text (210) 380-8066.",
     metaDescription: 'Move-Out and Make-Ready Cleaning in Stone Oak & San Antonio. Full interior cabinet, baseboard, appliance, and window frame detailing for renters and realtors.',
     badgeText: 'Landlord & Property Manager Approved Standard',
     heroHighlight: '24-Hour Re-Clean Policy',
@@ -389,6 +400,10 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     ],
     faqs: [
       {
+        question: 'How do you charge for cleaning?',
+        answer: 'We charge by the hour and can work with any budget. Estimates are free.'
+      },
+      {
         question: 'What if something is missed on my move-out cleaning?',
         answer: 'We promptly re-clean anything missed with 24-hour notice. Deposit decisions are made by your landlord or property manager.'
       },
@@ -455,6 +470,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     seoTitle: 'Recurring Maid Service Bexar County',
     shortTitle: 'Recurring Maid',
     tagline: 'Maintain a healthy sanctuary with weekly, bi-weekly, or monthly visits by the same dedicated, friendly crew.',
+    quickAnswer: "Mom's House Cleaning does recurring house cleaning in San Antonio and Bexar County: weekly, every two weeks or monthly. We are family owned since 1999, bonded and insured. We charge by the hour and estimates are free. Call or text (210) 380-8066.",
     metaDescription: 'Top-Rated Recurring Maid Service in Bexar County, San Antonio, Stone Oak & Alamo Heights. Weekly, bi-weekly, and monthly eco-friendly housekeeping.',
     badgeText: 'Save Up To 20% On Recurring Maintenance Schedules',
     heroHighlight: 'Same Dedicated Cleaning Crew Every Visit',
@@ -565,6 +581,14 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     ],
     faqs: [
       {
+        question: 'How do you charge for cleaning?',
+        answer: 'We charge by the hour and can work with any budget. Estimates are free.'
+      },
+      {
+        question: 'What if I am not satisfied?',
+        answer: 'We offer a 100% satisfaction guarantee, honored within 24 hours. Tell us what was missed and we will clean it again.'
+      },
+      {
         question: 'Will I have the same cleaning team every visit?',
         answer: 'Yes! We believe consistency is key to a superior cleaning experience. We assign the same dedicated cleaning crew to your home for every scheduled visit.'
       },
@@ -640,6 +664,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
     seoTitle: 'Bathroom Disinfection San Antonio',
     shortTitle: 'Bathroom Steam',
     tagline: 'Deep steam descaling of Texas hard water mineral crusts, stubborn soap scum, and germ-killing sanitization for spa-like bathrooms.',
+    quickAnswer: "Mom's House Cleaning cleans bathrooms in San Antonio, including soap scum, hard water and grout. We are family owned since 1999, bonded and insured. We charge by the hour and estimates are free. Call or text (210) 380-8066.",
     metaDescription: 'Bathroom disinfection and steam descaling in San Antonio and Bexar County: soap scum, hard water, mold prevention and tile grout restoration.',
     badgeText: 'San Antonio Hard Water Scale Specialists',
     heroHighlight: '220°F Pressurized Steam & Mineral Descaling',
@@ -749,6 +774,14 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
       }
     ],
     faqs: [
+      {
+        question: 'How do you charge for cleaning?',
+        answer: 'We charge by the hour and can work with any budget. Estimates are free.'
+      },
+      {
+        question: 'What if I am not satisfied?',
+        answer: 'We offer a 100% satisfaction guarantee, honored within 24 hours. Tell us what was missed and we will clean it again.'
+      },
       {
         question: 'Can you remove cloudy white hard water stains from my glass shower doors?',
         answer: 'Yes! San Antonio has some of the hardest water in the nation. Our specialized calcium solubilizers and steam descaling methods restore cloudy, scaled glass doors to crystal clarity.'

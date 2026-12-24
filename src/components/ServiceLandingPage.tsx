@@ -324,6 +324,11 @@ export default function ServiceLandingPage({
             {currentService.serviceTitle}
           </h1>
 
+          {/* Direct answer */}
+          <p className="font-body text-sm sm:text-base text-[#051A24] leading-relaxed mb-4 max-w-2xl mx-auto">
+            {currentService.quickAnswer}
+          </p>
+
           {/* Tagline */}
           <p className="font-body text-sm sm:text-base md:text-lg text-slate-600 font-normal leading-relaxed mb-6 max-w-2xl mx-auto">
             {currentService.tagline}
@@ -752,11 +757,9 @@ export default function ServiceLandingPage({
                       }`}
                     />
                   </button>
-                  {isOpen && (
-                    <div className="px-5 sm:px-6 pb-5 pt-1 text-xs sm:text-sm font-body text-slate-600 leading-relaxed border-t border-slate-200/60 bg-white">
-                      {faq.answer}
-                    </div>
-                  )}
+                  <div hidden={!isOpen} className="px-5 sm:px-6 pb-5 pt-1 text-xs sm:text-sm font-body text-slate-600 leading-relaxed border-t border-slate-200/60 bg-white">
+                    {faq.answer}
+                  </div>
                 </div>
               );
             })}

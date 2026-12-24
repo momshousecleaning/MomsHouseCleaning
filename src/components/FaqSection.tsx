@@ -27,6 +27,16 @@ const FAQS: FaqItem[] = [
     answer: 'Yes, we specialize in comprehensive move-in/move-out cleans, apartment turnovers, and deep make-readies.',
   },
   {
+    id: 'faq-pricing',
+    question: 'How do you charge for house cleaning?',
+    answer: 'We charge by the hour and can work with any budget. Estimates are free.',
+  },
+  {
+    id: 'faq-guarantee',
+    question: 'What if I am not satisfied?',
+    answer: 'We offer a 100% satisfaction guarantee, honored within 24 hours. Tell us what was missed and we will clean it again.',
+  },
+  {
     id: 'faq-payment-methods',
     question: 'What payment methods do you accept?',
     answer: 'We accept PayPal, Zelle, Venmo, CashApp, cash, and major credit cards.',
