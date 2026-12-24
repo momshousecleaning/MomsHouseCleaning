@@ -456,6 +456,14 @@ export default function ServiceLandingPage({
         )}
       </section>
 
+      {currentService.slug === 'move-out-cleaning-stone-oak' && (
+        <p className="text-center px-4 py-6">
+          <a href="/articles/move-out-cleaning-checklist-san-antonio/" className="underline font-semibold">
+            Read our San Antonio move-out cleaning checklist
+          </a>
+        </p>
+      )}
+
       {/* SECTION: REAL JOB PHOTO SHOWCASE (GALLERY) */}
       <section className="w-full py-12 bg-white border-y border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

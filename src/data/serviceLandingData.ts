@@ -217,7 +217,7 @@ export const SERVICE_LANDING_DATA: Record<string, ServiceLandingInfo> = {
         answer: 'Simply clear personal items and loose food from countertops and empty the kitchen sink. If you would like your refrigerator interior cleaned, discarding expired items ahead of time helps us detail shelves faster.'
       }
     ],
-    seoHeading: 'San Antonio’s #1 Rated Deep Kitchen Cleaning Service in Bexar County',
+    seoHeading: 'Deep Kitchen Cleaning in San Antonio and Bexar County',
     seoParagraphs: [
       'At Mom’s House Cleaning, we understand that the kitchen is the heart of every San Antonio home. From historic homes in Alamo Heights to modern estates in Stone Oak and the Dominion, culinary spaces endure heavy oil splatter, hard water mineral scale, and daily wear.',
       'Our team brings eco-friendly, food-safe cleaning agents specifically formulated to eliminate Texas hard water scale without etching fine natural stones like granite or quartz. Whether preparing your home in Bexar County for hosting, or needing a deep post-holiday reset, our speed-to-lead team responds within 60 seconds during business hours.',

@@ -9,6 +9,7 @@ const ARTICLES = [
   {
     slug: 'nextdoor-fave-award-2026',
     title: 'Mom’s House Cleaning Wins a 2026 Nextdoor Fave Award',
+    seoTitle: '2026 Nextdoor Fave Award | Mom’s House Cleaning',
     description: 'Our neighbors voted Mom’s House Cleaning a 2026 Nextdoor Fave Award winner. Family owned in San Antonio since 1999.',
     image: '/nextdoor-fave-2026.jpg',
     body: `<img src="/nextdoor-fave-2026.jpg" width="900" height="472" alt="2026 Nextdoor Fave Award winner">
@@ -21,6 +22,7 @@ const ARTICLES = [
   {
     slug: 'move-out-cleaning-checklist-san-antonio',
     title: 'Move-Out Cleaning Checklist for San Antonio Renters',
+    seoTitle: 'Move-Out Cleaning Checklist for San Antonio Renters',
     description: 'A room-by-room move-out cleaning checklist for San Antonio renters: cabinets, appliances, details and floors.',
     body: `<p>Use this list before you hand back your keys. Clear out your belongings first, and keep the water and power on.</p>
 <h2>Cabinets and closets</h2>
@@ -40,10 +42,10 @@ const home = readFileSync('dist/index.html', 'utf8');
 const tag = home.match(/<script async src="https:\/\/www\.googletagmanager\.com[\s\S]*?<\/script>\s*<script>[\s\S]*?<\/script>/);
 if (!tag) throw new Error('build-articles: Google tag not found');
 
-const page = ({ path, title, description, image, body, schema }) => `<!doctype html>
+const page = ({ path, title, seoTitle, description, image, body, schema }) => `<!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 ${tag[0]}
-<title>${title} | ${BRAND}</title>
+<title>${seoTitle || `${title} | ${BRAND}`}</title>
 <meta name="description" content="${description}">
 <link rel="canonical" href="${SITE}${path}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">

@@ -45,9 +45,9 @@ const AWARDS = [
     id: 'best-sa-2024',
     title: 'Best San Antonio Cleaning Service in 2024',
     year: '2024',
-    badge: 'City #1',
+    badge: 'SEOlium',
     badgeClass: 'bg-indigo-50 text-indigo-800 border-indigo-200',
-    subtitle: 'Voted #1 house cleaning in Bexar County',
+    subtitle: 'Named Best Cleaning Service 2024 by SEOlium',
     image: logo04,
   },
 ];

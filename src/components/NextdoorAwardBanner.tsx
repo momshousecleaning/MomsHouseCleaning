@@ -63,6 +63,7 @@ export const NextdoorAwardBanner: React.FC<NextdoorAwardBannerProps> = ({
 
           {/* Action CTAs */}
           <div className="flex flex-wrap items-center gap-4">
+            <a href="/articles/nextdoor-fave-award-2026/" className="text-emerald-300 underline text-sm font-semibold">Read about our award</a>
             <button
               type="button"
               onClick={() => onOpenEstimate?.('Initial Cleaning')}
