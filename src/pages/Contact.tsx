@@ -427,7 +427,7 @@ export const Contact: React.FC<ContactPageProps> = ({
 
               {/* Facebook */}
               <a
-                href="https://web.facebook.com/people/Moms-House-Cleaning"
+                href="https://www.facebook.com/people/Moms-House-Cleaning/100063775830569/"
                 target="_blank"
                 rel="noopener noreferrer"
                 id="social-facebook"
@@ -440,7 +440,7 @@ export const Contact: React.FC<ContactPageProps> = ({
 
               {/* Google */}
               <a
-                href="https://www.google.com/search?q=Mom%27s+House+Cleaning"
+                href="https://www.google.com/maps?cid=11953797742187215077"
                 target="_blank"
                 rel="noopener noreferrer"
                 id="social-google"
@@ -453,7 +453,7 @@ export const Contact: React.FC<ContactPageProps> = ({
 
               {/* Alignable */}
               <a
-                href="https://www.alignable.com/san-antonio-tx/moms-house-cleaning?user=86864"
+                href="https://www.alignable.com/san-antonio-tx/moms-house-cleaning"
                 target="_blank"
                 rel="noopener noreferrer"
                 id="social-alignable"
@@ -462,6 +462,17 @@ export const Contact: React.FC<ContactPageProps> = ({
               >
                 <RealisticAlignableIcon className="w-5 h-5" />
                 <span className="text-sm font-medium">Alignable</span>
+              </a>
+
+              {/* X */}
+              <a
+                href="https://x.com/momshouseclean"
+                target="_blank"
+                rel="noopener noreferrer"
+                id="social-x"
+                className="flex items-center gap-1.5 py-1 px-2 rounded-full hover:bg-slate-100 transition-colors"
+              >
+                <span className="text-sm font-medium">X (Twitter)</span>
               </a>
             </div>
           </div>

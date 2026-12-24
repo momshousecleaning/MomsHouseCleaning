@@ -2,6 +2,15 @@ import React from 'react';
 import { RealisticArrowUpRightIcon } from './RealisticIcons';
 import { Button } from './Button';
 
+const SOCIAL_LINKS = [
+  ['Facebook', 'https://www.facebook.com/people/Moms-House-Cleaning/100063775830569/'],
+  ['Google', 'https://www.google.com/maps?cid=11953797742187215077'],
+  ['Nextdoor', 'https://nextdoor.com/pages/moms-house-cleaning-san-antonio-tx/'],
+  ['Yelp', 'https://www.yelp.com/biz/moms-house-cleaning-san-antonio'],
+  ['Alignable', 'https://www.alignable.com/san-antonio-tx/moms-house-cleaning'],
+  ['X', 'https://x.com/momshouseclean'],
+];
+
 interface FooterProps {
   onOpenEstimate: () => void;
   onOpenServices: () => void;
@@ -70,6 +79,20 @@ export const Footer: React.FC<FooterProps> = ({
               info@momshousecleaning.com
             </a>
           </address>
+
+          <div id="footer-social-links" className="flex flex-wrap gap-x-4 gap-y-2 max-w-xs">
+            {SOCIAL_LINKS.map(([name, url]) => (
+              <a
+                key={name}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-[#051A24] underline underline-offset-4 hover:opacity-70 transition-opacity"
+              >
+                {name}
+              </a>
+            ))}
+          </div>
         </div>
 
         {/* Right Side: Arrow Icon + Two columns of links */}
