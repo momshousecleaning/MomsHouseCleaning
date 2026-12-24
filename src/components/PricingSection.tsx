@@ -45,12 +45,12 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
               </div>
 
               {/* Title */}
-              <h3
+              <h2
                 id="deep-clean-title"
                 className="font-heading text-2xl md:text-3xl font-semibold text-[#F6FCFF] tracking-tight mb-2 md:mb-3"
               >
                 Initial Deep Clean
-              </h3>
+              </h2>
 
               {/* Description: 6-10 words */}
               <p

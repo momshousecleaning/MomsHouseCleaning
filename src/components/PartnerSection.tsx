@@ -116,7 +116,7 @@ const VerticalVideoCard: React.FC<VerticalVideoCardProps> = ({ video, index }) =
         <button
           type="button"
           onClick={toggleMute}
-          aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+          aria-label={isMuted ? 'Sound OFF, unmute video' : 'Mute video'}
           className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/45 backdrop-blur-md text-white border border-white/25 flex items-center justify-center hover:bg-black/65 transition-colors cursor-pointer shadow-sm"
         >
           {isMuted ? (
@@ -146,9 +146,9 @@ const VerticalVideoCard: React.FC<VerticalVideoCardProps> = ({ video, index }) =
         <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-300 font-semibold mb-0.5">
           {video.subtitle}
         </span>
-        <h4 className="font-heading text-lg sm:text-xl font-semibold text-white tracking-tight leading-tight">
+        <h3 className="font-heading text-lg sm:text-xl font-semibold text-white tracking-tight leading-tight">
           {video.title}
-        </h4>
+        </h3>
       </div>
     </div>
   );

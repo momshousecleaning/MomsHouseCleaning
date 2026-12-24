@@ -46,9 +46,9 @@ const AboutAudioPlayer: React.FC<AboutAudioPlayerProps> = ({
           </span>
         </div>
 
-        <h4 className="font-heading text-xl md:text-2xl font-semibold text-[#0D212C] tracking-tight mb-3">
+        <h3 className="font-heading text-xl md:text-2xl font-semibold text-[#0D212C] tracking-tight mb-3">
           {title}
-        </h4>
+        </h3>
 
         <p className="text-sm text-[#273C46] leading-relaxed font-normal mb-4">
           {description}
