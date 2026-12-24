@@ -199,6 +199,12 @@ export const Footer: React.FC<FooterProps> = ({
               Airbnb Turnover
             </a>
             <a
+              href="/house-cleaning-alamo-heights/"
+              className="text-left text-sm text-[#051A24] hover:text-blue-700 transition-colors font-medium"
+            >
+              Alamo Heights Cleaning
+            </a>
+            <a
               href="/recurring-maid-service-bexar-county/"
               className="text-left text-sm text-[#051A24] hover:text-blue-700 transition-colors font-medium"
             >

@@ -61,7 +61,7 @@ export default function App({ path: serverPath }: { path?: string }) {
     return getLandingServiceIdFromPath(startPath) || 'deep-kitchen';
   });
 
-  const [currentRoute, setCurrentRoute] = useState<'home' | 'services' | 'contact' | 'about' | 'testimonials' | 'payment' | 'landing' | 'areas' | 'move-in' | 'airbnb'>(() => {
+  const [currentRoute, setCurrentRoute] = useState<'home' | 'services' | 'contact' | 'about' | 'testimonials' | 'payment' | 'landing' | 'areas' | 'move-in' | 'airbnb' | 'alamo-heights'>(() => {
     const path = startPath.toLowerCase();
     const hash = startHash.toLowerCase();
     const landingMatch = getLandingServiceIdFromPath(path);
@@ -69,6 +69,7 @@ export default function App({ path: serverPath }: { path?: string }) {
     if (/^\/service-areas\/?$/.test(path)) return 'areas';
     if (/^\/move-in-cleaning-san-antonio\/?$/.test(path)) return 'move-in';
     if (/^\/airbnb-turnover-cleaning-san-antonio\/?$/.test(path)) return 'airbnb';
+    if (/^\/house-cleaning-alamo-heights\/?$/.test(path)) return 'alamo-heights';
 
     if (path === '/services' || path === '/services/' || path === '/our-services' || path === '/our-services/' || hash === '#/services' || hash === '#services' || hash === '#our-services') {
       return 'services';
@@ -200,6 +201,8 @@ export default function App({ path: serverPath }: { path?: string }) {
         setCurrentRoute('move-in');
       } else if (/^\/airbnb-turnover-cleaning-san-antonio\/?$/.test(path)) {
         setCurrentRoute('airbnb');
+      } else if (/^\/house-cleaning-alamo-heights\/?$/.test(path)) {
+        setCurrentRoute('alamo-heights');
       } else if (path === '/services' || path === '/services/' || path === '/our-services' || path === '/our-services/' || hash === '#/services' || hash === '#services' || hash === '#our-services') {
         setCurrentRoute('services');
       } else if (path === '/contact' || path === '/contact/' || path === '/contact-us' || path === '/contact-us/' || hash === '#/contact' || hash === '#contact' || hash === '#contact-us') {
@@ -291,7 +294,7 @@ export default function App({ path: serverPath }: { path?: string }) {
         {/* Main Content Area with responsive top offset for fixed navbar & multi-line mobile announcement bar */}
         <div className="w-full pt-[140px] sm:pt-[136px] md:pt-[136px] flex flex-col items-center">
           <Suspense fallback={<div className="w-full min-h-[60vh] flex items-center justify-center"><div className="animate-pulse text-[#051A24]/40 font-heading text-lg">Loading...</div></div>}>
-          {currentRoute === 'move-in' || currentRoute === 'airbnb' ? (
+          {currentRoute === 'move-in' || currentRoute === 'airbnb' || currentRoute === 'alamo-heights' ? (
             <NewServicePage
               pageId={currentRoute}
               onNavigateServices={() => navigateTo('services')}

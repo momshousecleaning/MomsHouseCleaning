@@ -21,8 +21,8 @@ const DESCRIPTION =
   'House cleaning and maid service in Alamo Heights, Terrell Hills, Shavano Park, Stone Oak, The Dominion and across Bexar County. Call (210) 380-8066.';
 const URL = 'https://www.momshousecleaning.com/service-areas/';
 
-const AREAS = [
-  { name: 'Alamo Heights, Terrell Hills & Olmos Park', zips: '78209, 78212' },
+const AREAS: { name: string; zips: string; href?: string }[] = [
+  { name: 'Alamo Heights, Terrell Hills & Olmos Park', zips: '78209, 78212', href: '/house-cleaning-alamo-heights/' },
   { name: 'Shavano Park, Hollywood Park & Hill Country Village', zips: '78231, 78232, 78248, 78249' },
   { name: 'The Dominion, Cross Mountain & Scenic Oaks', zips: '78255, 78256, 78257' },
   { name: 'Stone Oak, Timberwood Park & Far North San Antonio', zips: '78258, 78260, 78261' },
@@ -83,7 +83,9 @@ export const ServiceAreas: React.FC<ServiceAreasProps> = ({
       <div className="grid sm:grid-cols-2 gap-4">
         {AREAS.map((area) => (
           <div key={area.name} className="bg-white rounded-2xl p-6 border border-slate-200/70 shadow-sm">
-            <h3 className="font-heading text-lg font-semibold text-[#0D212C]">{area.name}</h3>
+            <h3 className="font-heading text-lg font-semibold text-[#0D212C]">
+              {area.href ? <a href={area.href} className="underline underline-offset-4 hover:text-blue-700">{area.name}</a> : area.name}
+            </h3>
             <p className="font-mono text-xs text-[#273C46] mt-2">ZIP codes: {area.zips}</p>
           </div>
         ))}

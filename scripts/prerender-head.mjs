@@ -18,11 +18,13 @@ const PAGES = [
   ['bathroom-disinfection-san-antonio', `Bathroom Disinfection San Antonio | ${BRAND}`, 'Bathroom disinfection and steam descaling in San Antonio and Bexar County: soap scum, hard water, mold prevention and tile grout restoration.'],
   ['move-in-cleaning-san-antonio', `Move-In Cleaning San Antonio | ${BRAND}`, 'Move-in cleaning in San Antonio. We clean inside cabinets, the fridge, oven and closets before your boxes arrive. Call (210) 380-8066.'],
   ['airbnb-turnover-cleaning-san-antonio', `Airbnb Turnover Cleaning San Antonio | ${BRAND}`, 'Airbnb turnover cleaning in San Antonio: cleaning between guest stays and restocking supplies. Call (210) 380-8066.'],
+  ['house-cleaning-alamo-heights', `House Cleaning Alamo Heights TX | ${BRAND}`, 'House cleaning in Alamo Heights, Terrell Hills and Olmos Park: recurring, kitchen, bathroom and move-out cleaning. Family owned. Call (210) 380-8066.'],
 ];
 
 const SERVICE_PAGES = new Set([
   'deep-kitchen-cleaning-san-antonio', 'move-out-cleaning-stone-oak', 'recurring-maid-service-bexar-county',
   'bathroom-disinfection-san-antonio', 'move-in-cleaning-san-antonio', 'airbnb-turnover-cleaning-san-antonio',
+  'house-cleaning-alamo-heights',
 ]);
 
 const { render } = await import(new URL('../dist-ssr/entry-server.js', import.meta.url));
@@ -86,7 +88,9 @@ for (const [slug, title, description] of PAGES) {
       description,
       url,
       provider: { '@id': `${SITE}/#organization` },
-      areaServed: { '@type': 'AdministrativeArea', name: 'Bexar County, TX' },
+      areaServed: slug === 'house-cleaning-alamo-heights'
+        ? ['Alamo Heights, TX', 'Terrell Hills, TX', 'Olmos Park, TX'].map((city) => ({ '@type': 'City', name: city }))
+        : { '@type': 'AdministrativeArea', name: 'Bexar County, TX' },
     });
     html = html.replace('</head>', () => `<script type="application/ld+json" data-static>${service}</script>\n</head>`);
   }
