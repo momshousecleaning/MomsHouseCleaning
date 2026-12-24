@@ -53,6 +53,8 @@ for (const [slug, title, description] of PAGES) {
   html = swap(html, /(<meta property="og:url" data-static content=")[^"]*(")/, url);
   html = swap(html, /(<meta name="twitter:title" data-static content=")[^"]*(")/, t);
   html = swap(html, /(<meta name="twitter:description" data-static content=")[^"]*(")/, d);
+  // The hero picture is only on the homepage
+  html = html.replace(/\s*<link data-home[^>]*>/g, '');
   // The FAQ markup belongs to the homepage only; each page gets its own menu path
   for (const type of ['FAQPage', 'BreadcrumbList']) {
     if (!LD(type).test(html)) throw new Error(`prerender-head: no ${type} block`);

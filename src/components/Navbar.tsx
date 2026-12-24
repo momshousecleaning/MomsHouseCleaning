@@ -109,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           aria-label="Mom's House Cleaning - Back to Home"
         >
           <img
-            src="/momshousecleaning_logo.webp"
+            src="/momshousecleaning_logo-small.webp"
             alt="Mom's House Cleaning San Antonio logo"
             width="240"
             height="96"

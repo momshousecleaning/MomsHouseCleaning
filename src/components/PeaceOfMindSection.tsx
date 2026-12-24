@@ -193,7 +193,7 @@ export const PeaceOfMindSection: React.FC = () => {
               {/* Image Container: Centered square badge image */}
               <div className="flex items-center justify-center my-3">
                 <img
-                  src="/awards2026.png"
+                  src="/awards2026-small.webp"
                   alt="2026 Nextdoor Fave Winner"
                   width={112}
                   height={112}

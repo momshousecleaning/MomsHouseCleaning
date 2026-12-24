@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useInViewAnimation } from '../hooks/useInViewAnimation';
 
 interface HeroSectionProps {
@@ -6,11 +6,32 @@ interface HeroSectionProps {
   onScrollToServices: () => void;
 }
 
+const VIDEO_BASE = 'https://res.cloudinary.com/jbblynim/video/upload/';
+const VIDEO_FILE = 'v1785270109/Timeline_1_dghfjn.mp4';
+
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenEstimate,
   onScrollToServices,
 }) => {
   const { ref, isInView } = useInViewAnimation(0.05);
+  const [videoSrc, setVideoSrc] = useState('');
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let timer = 0;
+    const start = () => {
+      timer = window.setTimeout(() => {
+        const size = window.innerWidth < 768 ? 'c_fill,w_720,h_1280,q_auto:eco' : 'w_1280,q_auto';
+        setVideoSrc(`${VIDEO_BASE}${size},ac_none,vc_h264/${VIDEO_FILE}`);
+      }, 1000);
+    };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+    return () => {
+      window.removeEventListener('load', start);
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   return (
     <section
@@ -20,18 +41,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     >
       {/* Video & Contrast Shield Overlay Layers (Z-INDEX 0) */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="object-cover w-full h-full transform scale-105"
-        >
-          <source
-            src="https://res.cloudinary.com/jbblynim/video/upload/v1785270109/Timeline_1_dghfjn.mp4"
-            type="video/mp4"
+        {/* A still shows first; the video, sized for the screen, loads once the page is ready */}
+        <picture>
+          <source media="(max-width: 767px)" srcSet="https://res.cloudinary.com/jbblynim/video/upload/so_0,c_fill,w_720,h_1280,q_auto:eco,f_webp/v1785270109/Timeline_1_dghfjn.webp" />
+          <img
+            src="https://res.cloudinary.com/jbblynim/video/upload/so_0,w_1280,q_auto:eco,f_webp/v1785270109/Timeline_1_dghfjn.webp"
+            alt=""
+            fetchPriority="high"
+            className="absolute inset-0 object-cover w-full h-full transform scale-105"
           />
-        </video>
+        </picture>
+        {videoSrc && (
+          <video
+            src={videoSrc}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="absolute inset-0 object-cover w-full h-full transform scale-105"
+          />
+        )}
 
         {/* The Contrast Shield: 65% black overlay to guarantee 100% text legibility */}
         <div className="absolute inset-0 bg-black/65"></div>
@@ -66,7 +95,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* TASK 2: TILTED STICKER INJECTION (Tablet & Desktop: Left of "Top-Rated") */}
           <div className="absolute -left-4 md:-left-12 lg:-left-14 top-1/2 -translate-y-1/2 z-20 hidden sm:block pointer-events-none">
             <img
-              src="/awards2026.png"
+              src="/awards2026-small.webp"
               alt="2026 Nextdoor Fave Winner - Mom's House Cleaning San Antonio"
               width={112}
               height={112}
@@ -77,7 +106,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* TASK 3: MOBILE ALIGNMENT FALLBACK (Compact, high-converting pill above headline) */}
           <div className="sm:hidden inline-flex items-center gap-2 mb-3 bg-black/40 backdrop-blur-md border border-white/20 pl-1.5 pr-3 py-1 rounded-full shadow-lg">
             <img
-              src="/awards2026.png"
+              src="/awards2026-small.webp"
               alt="2026 Nextdoor Fave Winner - Mom's House Cleaning San Antonio"
               width={36}
               height={36}

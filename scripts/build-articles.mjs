@@ -39,7 +39,7 @@ const ARTICLES = [
 
 // Reuse the Google tag from the built homepage
 const home = readFileSync('dist/index.html', 'utf8');
-const tag = home.match(/<script async src="https:\/\/www\.googletagmanager\.com[\s\S]*?<\/script>\s*<script>[\s\S]*?<\/script>/);
+const tag = home.match(/<script>\s*window\.dataLayer[\s\S]*?<\/script>/);
 if (!tag) throw new Error('build-articles: Google tag not found');
 
 const page = ({ path, title, seoTitle, description, image, body, schema }) => `<!doctype html>

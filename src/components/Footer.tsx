@@ -54,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({
           >
             <a href="/" className="inline-block mb-1 group">
               <img loading="lazy"
-                src="/momshousecleaning_logo.webp"
+                src="/momshousecleaning_logo-small.webp"
                 alt="Mom's House Cleaning San Antonio logo"
                 width="180"
                 height="70"
@@ -67,14 +67,14 @@ export const Footer: React.FC<FooterProps> = ({
             <a
               id="footer-phone-link"
               href="tel:+12103808066"
-              className="text-[#051A24] hover:text-blue-700 font-semibold font-mono text-sm underline underline-offset-4 transition-colors inline-block mt-0.5"
+              className="text-[#051A24] hover:text-blue-700 font-semibold font-mono text-sm underline underline-offset-4 transition-colors inline-block py-1 mt-0.5"
             >
               (210) 380-8066
             </a>
             <a
               id="footer-email-link"
               href="mailto:info@momshousecleaning.com"
-              className="text-[#051A24]/75 hover:text-emerald-700 font-mono text-xs underline underline-offset-4 transition-colors inline-block"
+              className="text-[#051A24]/75 hover:text-emerald-700 font-mono text-xs underline underline-offset-4 transition-colors inline-block py-1"
             >
               info@momshousecleaning.com
             </a>
