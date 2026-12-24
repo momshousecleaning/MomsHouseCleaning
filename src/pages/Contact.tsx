@@ -135,20 +135,20 @@ export const Contact: React.FC<ContactPageProps> = ({
     <div className="min-h-screen w-full bg-[#F4F9FF] text-[#051A24] flex flex-col items-center relative overflow-x-hidden selection:bg-[#051A24] selection:text-white">
       {/* Route-specific Dynamic Head Management & Canonical Self-Reference */}
       <Helmet>
-        <title>Contact Us & Free Estimate | Mom's House Cleaning</title>
+        <title>Free Cleaning Estimate San Antonio | Mom's House Cleaning</title>
         <meta
           name="description"
           content="Request a free cleaning estimate from Mom's House Cleaning in San Antonio, TX. Fast quotes for deep cleans, recurring housekeeping, and lawn care. Call (210) 380-8066."
         />
         <link rel="canonical" href="https://www.momshousecleaning.com/contact-us/" />
-        <meta property="og:title" content="Contact Us & Free Estimate | Mom's House Cleaning" />
+        <meta property="og:title" content="Free Cleaning Estimate San Antonio | Mom's House Cleaning" />
         <meta
           property="og:description"
           content="Request a free cleaning estimate from Mom's House Cleaning in San Antonio, TX. Fast quotes for deep cleans, recurring housekeeping, and lawn care. Call (210) 380-8066."
         />
         <meta property="og:url" content="https://www.momshousecleaning.com/contact-us/" />
         <meta property="og:type" content="website" />
-        <meta name="twitter:title" content="Contact Us & Free Estimate | Mom's House Cleaning" />
+        <meta name="twitter:title" content="Free Cleaning Estimate San Antonio | Mom's House Cleaning" />
         <meta
           name="twitter:description"
           content="Request a free cleaning estimate from Mom's House Cleaning in San Antonio, TX. Fast quotes for deep cleans, recurring housekeeping, and lawn care. Call (210) 380-8066."

@@ -9,6 +9,7 @@ const PAGES = {
   'move-in': {
     slug: 'move-in-cleaning-san-antonio',
     title: 'Move-In Cleaning in San Antonio',
+    seoTitle: 'Move-In Cleaning San Antonio',
     description: 'Move-in cleaning in San Antonio. We clean inside cabinets, the fridge, oven and closets before your boxes arrive. Call (210) 380-8066.',
     intro: 'Start in a clean home. We clean before your boxes arrive.',
     listTitle: 'What We Clean',
@@ -30,7 +31,7 @@ const PAGES = {
   airbnb: {
     slug: 'airbnb-turnover-cleaning-san-antonio',
     title: 'Airbnb Turnover Cleaning in San Antonio',
-    seoTitle: 'Airbnb Cleaning San Antonio',
+    seoTitle: 'Airbnb Turnover Cleaning San Antonio',
     description: 'Airbnb turnover cleaning in San Antonio: cleaning between guest stays and restocking supplies. Call (210) 380-8066.',
     intro: 'Get your rental ready for the next guest.',
     listTitle: 'What We Do',

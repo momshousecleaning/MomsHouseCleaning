@@ -467,20 +467,20 @@ export const Services: React.FC<ServicesPageProps> = ({
     <div className="min-h-screen w-full bg-[#F4F9FF] text-[#051A24] flex flex-col items-center relative overflow-x-hidden selection:bg-[#051A24] selection:text-white">
       {/* Route-specific Dynamic Head Management & Canonical Self-Reference */}
       <Helmet>
-        <title>House Cleaning & Maid Services | Mom's House Cleaning</title>
+        <title>House Cleaning Services San Antonio | Mom's House Cleaning</title>
         <meta
           name="description"
           content="Explore complete cleaning services in San Antonio, TX: Initial deep cleaning, recurring housekeeping, lawn care, carpet steam extraction, and move-in/move-out cleans."
         />
         <link rel="canonical" href="https://www.momshousecleaning.com/our-services/" />
-        <meta property="og:title" content="House Cleaning & Maid Services | Mom's House Cleaning" />
+        <meta property="og:title" content="House Cleaning Services San Antonio | Mom's House Cleaning" />
         <meta
           property="og:description"
           content="Explore complete cleaning services in San Antonio, TX: Initial deep cleaning, recurring housekeeping, lawn care, carpet steam extraction, and move-in/move-out cleans."
         />
         <meta property="og:url" content="https://www.momshousecleaning.com/our-services/" />
         <meta property="og:type" content="website" />
-        <meta name="twitter:title" content="House Cleaning & Maid Services | Mom's House Cleaning" />
+        <meta name="twitter:title" content="House Cleaning Services San Antonio | Mom's House Cleaning" />
         <meta
           name="twitter:description"
           content="Explore complete cleaning services in San Antonio, TX: Initial deep cleaning, recurring housekeeping, lawn care, carpet steam extraction, and move-in/move-out cleans."

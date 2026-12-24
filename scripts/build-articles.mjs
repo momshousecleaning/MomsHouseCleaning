@@ -83,7 +83,19 @@ for (const a of ARTICLES) {
 
 write('/articles/', page({
   path: '/articles/',
-  title: 'Cleaning Articles and News',
+  title: 'San Antonio Cleaning Tips and Articles',
+  seoTitle: `San Antonio Cleaning Tips & Articles | ${BRAND}`.replace('&', '&amp;'),
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'San Antonio Cleaning Tips and Articles',
+    url: `${SITE}/articles/`,
+    publisher: { '@type': 'Organization', name: BRAND, url: `${SITE}/` },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: ARTICLES.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.title, url: `${SITE}/articles/${a.slug}/` })),
+    },
+  },
   description: 'News and cleaning checklists from Mom’s House Cleaning in San Antonio.',
   body: ARTICLES.map((a) => `<h2><a href="/articles/${a.slug}/">${a.title}</a></h2><p>${a.description}</p>`).join('\n'),
 }));

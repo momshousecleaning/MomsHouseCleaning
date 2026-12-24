@@ -6,9 +6,9 @@ const SITE = 'https://www.momshousecleaning.com';
 const BRAND = "Mom's House Cleaning";
 
 const PAGES = [
-  ['our-services', `House Cleaning & Maid Services | ${BRAND}`, 'Explore complete cleaning services in San Antonio, TX: Initial deep cleaning, recurring housekeeping, lawn care, carpet steam extraction, and move-in/move-out cleans.'],
-  ['contact-us', `Contact Us & Free Estimate | ${BRAND}`, "Request a free cleaning estimate from Mom's House Cleaning in San Antonio, TX. Fast quotes for deep cleans, recurring housekeeping, and lawn care. Call (210) 380-8066."],
-  ['about', `About Us, Maids Since 1999 | ${BRAND}`, 'Family-owned and operated in San Antonio, TX since 1999. Bonded and insured residential cleaning professionals with a 100% satisfaction guarantee: we re-clean anything missed with 24-hour notice.'],
+  ['our-services', `House Cleaning Services San Antonio | ${BRAND}`, 'Explore complete cleaning services in San Antonio, TX: Initial deep cleaning, recurring housekeeping, lawn care, carpet steam extraction, and move-in/move-out cleans.'],
+  ['contact-us', `Free Cleaning Estimate San Antonio | ${BRAND}`, "Request a free cleaning estimate from Mom's House Cleaning in San Antonio, TX. Fast quotes for deep cleans, recurring housekeeping, and lawn care. Call (210) 380-8066."],
+  ['about', `About ${BRAND} | San Antonio Maid Service`, 'Family-owned and operated in San Antonio, TX since 1999. Bonded and insured residential cleaning professionals with a 100% satisfaction guarantee: we re-clean anything missed with 24-hour notice.'],
   ['testimonials', `Client Reviews & Testimonials | ${BRAND}`, "Read verified client reviews and ratings for Mom's House Cleaning in San Antonio, TX. Discover why San Antonio homeowners trust our thorough, reliable maids."],
   ['payment', `Online Payment & Invoicing | ${BRAND}`, 'Securely pay for your house cleaning service online with Mom\'s House Cleaning San Antonio. We accept PayPal, Credit/Debit cards, Zelle, Venmo, and CashApp.'],
   ['service-areas', `Areas We Serve in Bexar County | ${BRAND}`, 'House cleaning and maid service in Alamo Heights, Terrell Hills, Shavano Park, Stone Oak, The Dominion and across Bexar County. Call (210) 380-8066.'],
@@ -16,8 +16,8 @@ const PAGES = [
   ['move-out-cleaning-stone-oak', `Move-Out Cleaning Stone Oak | ${BRAND}`, 'Move-Out and Make-Ready Cleaning in Stone Oak & San Antonio. Full interior cabinet, baseboard, appliance, and window frame detailing for renters and realtors.'],
   ['recurring-maid-service-bexar-county', `Recurring Maid Service Bexar County | ${BRAND}`, 'Top-Rated Recurring Maid Service in Bexar County, San Antonio, Stone Oak & Alamo Heights. Weekly, bi-weekly, and monthly eco-friendly housekeeping.'],
   ['bathroom-disinfection-san-antonio', `Bathroom Disinfection San Antonio | ${BRAND}`, 'Professional Bathroom Disinfection and Steam Descaling in San Antonio & Bexar County. Soap scum removal, hard water descaling, mold prevention, tile grout restoration.'],
-  ['move-in-cleaning-san-antonio', `Move-In Cleaning in San Antonio | ${BRAND}`, 'Move-in cleaning in San Antonio. We clean inside cabinets, the fridge, oven and closets before your boxes arrive. Call (210) 380-8066.'],
-  ['airbnb-turnover-cleaning-san-antonio', `Airbnb Cleaning San Antonio | ${BRAND}`, 'Airbnb turnover cleaning in San Antonio: cleaning between guest stays and restocking supplies. Call (210) 380-8066.'],
+  ['move-in-cleaning-san-antonio', `Move-In Cleaning San Antonio | ${BRAND}`, 'Move-in cleaning in San Antonio. We clean inside cabinets, the fridge, oven and closets before your boxes arrive. Call (210) 380-8066.'],
+  ['airbnb-turnover-cleaning-san-antonio', `Airbnb Turnover Cleaning San Antonio | ${BRAND}`, 'Airbnb turnover cleaning in San Antonio: cleaning between guest stays and restocking supplies. Call (210) 380-8066.'],
 ];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
