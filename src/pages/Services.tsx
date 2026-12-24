@@ -470,20 +470,20 @@ export const Services: React.FC<ServicesPageProps> = ({
         <title>House Cleaning Services San Antonio | Mom's House Cleaning</title>
         <meta
           name="description"
-          content="Explore complete cleaning services in San Antonio, TX: Initial deep cleaning, recurring housekeeping, lawn care, carpet steam extraction, and move-in/move-out cleans."
+          content="Cleaning services in San Antonio, TX: initial deep cleaning, recurring housekeeping, lawn care, carpet steam extraction and move-in/move-out cleans."
         />
         <link rel="canonical" href="https://www.momshousecleaning.com/our-services/" />
         <meta property="og:title" content="House Cleaning Services San Antonio | Mom's House Cleaning" />
         <meta
           property="og:description"
-          content="Explore complete cleaning services in San Antonio, TX: Initial deep cleaning, recurring housekeeping, lawn care, carpet steam extraction, and move-in/move-out cleans."
+          content="Cleaning services in San Antonio, TX: initial deep cleaning, recurring housekeeping, lawn care, carpet steam extraction and move-in/move-out cleans."
         />
         <meta property="og:url" content="https://www.momshousecleaning.com/our-services/" />
         <meta property="og:type" content="website" />
         <meta name="twitter:title" content="House Cleaning Services San Antonio | Mom's House Cleaning" />
         <meta
           name="twitter:description"
-          content="Explore complete cleaning services in San Antonio, TX: Initial deep cleaning, recurring housekeeping, lawn care, carpet steam extraction, and move-in/move-out cleans."
+          content="Cleaning services in San Antonio, TX: initial deep cleaning, recurring housekeeping, lawn care, carpet steam extraction and move-in/move-out cleans."
         />
       </Helmet>
 

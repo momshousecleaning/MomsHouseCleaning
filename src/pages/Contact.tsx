@@ -138,20 +138,20 @@ export const Contact: React.FC<ContactPageProps> = ({
         <title>Free Cleaning Estimate San Antonio | Mom's House Cleaning</title>
         <meta
           name="description"
-          content="Request a free cleaning estimate from Mom's House Cleaning in San Antonio, TX. Fast quotes for deep cleans, recurring housekeeping, and lawn care. Call (210) 380-8066."
+          content="Request a free cleaning estimate from Mom's House Cleaning in San Antonio: deep cleans, recurring housekeeping and lawn care. Call (210) 380-8066."
         />
         <link rel="canonical" href="https://www.momshousecleaning.com/contact-us/" />
         <meta property="og:title" content="Free Cleaning Estimate San Antonio | Mom's House Cleaning" />
         <meta
           property="og:description"
-          content="Request a free cleaning estimate from Mom's House Cleaning in San Antonio, TX. Fast quotes for deep cleans, recurring housekeeping, and lawn care. Call (210) 380-8066."
+          content="Request a free cleaning estimate from Mom's House Cleaning in San Antonio: deep cleans, recurring housekeeping and lawn care. Call (210) 380-8066."
         />
         <meta property="og:url" content="https://www.momshousecleaning.com/contact-us/" />
         <meta property="og:type" content="website" />
         <meta name="twitter:title" content="Free Cleaning Estimate San Antonio | Mom's House Cleaning" />
         <meta
           name="twitter:description"
-          content="Request a free cleaning estimate from Mom's House Cleaning in San Antonio, TX. Fast quotes for deep cleans, recurring housekeeping, and lawn care. Call (210) 380-8066."
+          content="Request a free cleaning estimate from Mom's House Cleaning in San Antonio: deep cleans, recurring housekeeping and lawn care. Call (210) 380-8066."
         />
       </Helmet>
 
@@ -440,7 +440,7 @@ export const Contact: React.FC<ContactPageProps> = ({
 
               {/* Google */}
               <a
-                href="https://www.google.com/maps?cid=11953797742187215077"
+                href="https://www.google.com/maps?cid=9187842797224929560"
                 target="_blank"
                 rel="noopener noreferrer"
                 id="social-google"

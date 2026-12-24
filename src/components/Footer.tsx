@@ -4,7 +4,7 @@ import { Button } from './Button';
 
 const SOCIAL_LINKS = [
   ['Facebook', 'https://www.facebook.com/people/Moms-House-Cleaning/100063775830569/'],
-  ['Google', 'https://www.google.com/maps?cid=11953797742187215077'],
+  ['Google', 'https://www.google.com/maps?cid=9187842797224929560'],
   ['Nextdoor', 'https://nextdoor.com/pages/moms-house-cleaning-san-antonio-tx/'],
   ['Yelp', 'https://www.yelp.com/biz/moms-house-cleaning-san-antonio'],
   ['Alignable', 'https://www.alignable.com/san-antonio-tx/moms-house-cleaning'],
