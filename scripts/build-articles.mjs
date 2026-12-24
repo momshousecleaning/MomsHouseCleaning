@@ -52,12 +52,16 @@ ${tag[0]}
 <meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${SITE}${image || '/momshousecleaning_logo.webp'}">
 ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : ''}
 <style>body{font-family:system-ui,sans-serif;margin:0;background:#F4F9FF;color:#051A24;line-height:1.65;font-size:18px}
-main,nav{max-width:720px;margin:0 auto;padding:1.25rem}nav a{margin-right:1.25rem;text-decoration:none;font-weight:600}
-a{color:#0D4A6E}h1{line-height:1.2;font-size:2rem}h2{font-size:1.3rem;margin-top:2rem}img{max-width:100%;height:auto;border-radius:12px}</style></head>
+main,nav,footer{max-width:720px;margin:0 auto;padding:1.25rem}nav a{margin-right:1.25rem;text-decoration:none;font-weight:600}
+a{color:#0D4A6E}footer{border-top:1px solid #c9d9e8;margin-top:2rem;font-size:16px}footer p a{display:inline-block;margin-right:1rem;padding:.25rem 0}h1{line-height:1.2;font-size:2rem}h2{font-size:1.3rem;margin-top:2rem}img{max-width:100%;height:auto;border-radius:12px}</style></head>
 <body><nav><a href="/">${BRAND}</a><a href="/our-services/">Services</a><a href="/articles/">Articles</a><a href="/contact-us/">Free Estimate</a></nav>
 <main><h1>${title}</h1>
 ${body}
-</main></body></html>
+</main>
+<footer><p><b>${BRAND}</b> | San Antonio, TX | <a href="tel:+12103808066">(210) 380-8066</a> | Every day 8 AM to 7 PM</p>
+<p><a href="/recurring-maid-service-bexar-county/">Recurring Maid Service</a><a href="/deep-kitchen-cleaning-san-antonio/">Deep Kitchen Cleaning</a><a href="/bathroom-disinfection-san-antonio/">Bathroom Disinfection</a><a href="/move-out-cleaning-stone-oak/">Move-Out Cleaning</a><a href="/move-in-cleaning-san-antonio/">Move-In Cleaning</a><a href="/airbnb-turnover-cleaning-san-antonio/">Airbnb Turnovers</a><a href="/service-areas/">Areas We Serve</a></p>
+<p><a href="https://www.facebook.com/people/Moms-House-Cleaning/100063775830569/">Facebook</a><a href="https://www.google.com/maps?cid=9187842797224929560">Google</a><a href="https://nextdoor.com/pages/moms-house-cleaning-san-antonio-tx/">Nextdoor</a><a href="https://www.yelp.com/biz/moms-house-cleaning-san-antonio">Yelp</a></p></footer>
+</body></html>
 `;
 
 const write = (path, html) => {

@@ -54,40 +54,36 @@ const getLandingServiceIdFromPath = (pathname: string): string | null => {
   return LANDING_SLUG_MAP[clean] || null;
 };
 
-export default function App() {
+export default function App({ path: serverPath }: { path?: string }) {
+  const startPath = typeof window !== 'undefined' ? window.location.pathname : serverPath ?? '/';
+  const startHash = typeof window !== 'undefined' ? window.location.hash : '';
   const [landingServiceId, setLandingServiceId] = useState<string>(() => {
-    if (typeof window !== 'undefined') {
-      const match = getLandingServiceIdFromPath(window.location.pathname);
-      if (match) return match;
-    }
-    return 'deep-kitchen';
+    return getLandingServiceIdFromPath(startPath) || 'deep-kitchen';
   });
 
   const [currentRoute, setCurrentRoute] = useState<'home' | 'services' | 'contact' | 'about' | 'testimonials' | 'payment' | 'landing' | 'areas' | 'move-in' | 'airbnb'>(() => {
-    if (typeof window !== 'undefined') {
-      const path = window.location.pathname.toLowerCase();
-      const hash = window.location.hash.toLowerCase();
-      const landingMatch = getLandingServiceIdFromPath(path);
-      if (landingMatch) return 'landing';
-      if (/^\/service-areas\/?$/.test(path)) return 'areas';
-      if (/^\/move-in-cleaning-san-antonio\/?$/.test(path)) return 'move-in';
-      if (/^\/airbnb-turnover-cleaning-san-antonio\/?$/.test(path)) return 'airbnb';
+    const path = startPath.toLowerCase();
+    const hash = startHash.toLowerCase();
+    const landingMatch = getLandingServiceIdFromPath(path);
+    if (landingMatch) return 'landing';
+    if (/^\/service-areas\/?$/.test(path)) return 'areas';
+    if (/^\/move-in-cleaning-san-antonio\/?$/.test(path)) return 'move-in';
+    if (/^\/airbnb-turnover-cleaning-san-antonio\/?$/.test(path)) return 'airbnb';
 
-      if (path === '/services' || path === '/services/' || path === '/our-services' || path === '/our-services/' || hash === '#/services' || hash === '#services' || hash === '#our-services') {
-        return 'services';
-      }
-      if (path === '/contact' || path === '/contact/' || path === '/contact-us' || path === '/contact-us/' || hash === '#/contact' || hash === '#contact' || hash === '#contact-us') {
-        return 'contact';
-      }
-      if (path === '/about' || path === '/about/' || path === '/about-us' || path === '/about-us/' || hash === '#/about' || hash === '#about' || hash === '#about-us') {
-        return 'about';
-      }
-      if (path === '/testimonials' || path === '/testimonials/' || hash === '#/testimonials' || hash === '#testimonials') {
-        return 'testimonials';
-      }
-      if (path === '/payment' || path === '/payment/' || path === '/payment-options' || path === '/payment-options/' || hash === '#/payment' || hash === '#payment') {
-        return 'payment';
-      }
+    if (path === '/services' || path === '/services/' || path === '/our-services' || path === '/our-services/' || hash === '#/services' || hash === '#services' || hash === '#our-services') {
+      return 'services';
+    }
+    if (path === '/contact' || path === '/contact/' || path === '/contact-us' || path === '/contact-us/' || hash === '#/contact' || hash === '#contact' || hash === '#contact-us') {
+      return 'contact';
+    }
+    if (path === '/about' || path === '/about/' || path === '/about-us' || path === '/about-us/' || hash === '#/about' || hash === '#about' || hash === '#about-us') {
+      return 'about';
+    }
+    if (path === '/testimonials' || path === '/testimonials/' || hash === '#/testimonials' || hash === '#testimonials') {
+      return 'testimonials';
+    }
+    if (path === '/payment' || path === '/payment/' || path === '/payment-options' || path === '/payment-options/' || hash === '#/payment' || hash === '#payment') {
+      return 'payment';
     }
     return 'home';
   });

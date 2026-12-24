@@ -1,6 +1,6 @@
 // Gives every page its own title, description and canonical in the HTML that is first served,
 // and builds a real 404 page. Keep this list in step with the page components and sitemap.xml.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const SITE = 'https://www.momshousecleaning.com';
 const BRAND = "Mom's House Cleaning";
@@ -19,6 +19,21 @@ const PAGES = [
   ['move-in-cleaning-san-antonio', `Move-In Cleaning San Antonio | ${BRAND}`, 'Move-in cleaning in San Antonio. We clean inside cabinets, the fridge, oven and closets before your boxes arrive. Call (210) 380-8066.'],
   ['airbnb-turnover-cleaning-san-antonio', `Airbnb Turnover Cleaning San Antonio | ${BRAND}`, 'Airbnb turnover cleaning in San Antonio: cleaning between guest stays and restocking supplies. Call (210) 380-8066.'],
 ];
+
+const SERVICE_PAGES = new Set([
+  'deep-kitchen-cleaning-san-antonio', 'move-out-cleaning-stone-oak', 'recurring-maid-service-bexar-county',
+  'bathroom-disinfection-san-antonio', 'move-in-cleaning-san-antonio', 'airbnb-turnover-cleaning-san-antonio',
+]);
+
+const { render } = await import(new URL('../dist-ssr/entry-server.js', import.meta.url));
+
+// Put the page's full HTML in #root. Head tags are left out because each page's head already has them.
+const fill = async (html, path) => {
+  const body = (await render(path)).replace(/<title>[\s\S]*?<\/title>|<meta [^>]*>|<link [^>]*>/g, (m) => (/itemprop/i.test(m) ? m : ''));
+  if (!/<h1[\s>]/.test(body)) throw new Error(`prerender-head: ${path} rendered without an h1`);
+  if (!html.includes('<div id="root"></div>')) throw new Error('prerender-head: no empty #root');
+  return html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+};
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const home = readFileSync('dist/index.html', 'utf8');
@@ -62,12 +77,25 @@ for (const [slug, title, description] of PAGES) {
   }
   const name = title.split(' | ')[0];
   html = html.replace('</head>', `<script type="application/ld+json" data-static>${crumbs(name, url)}</script>\n</head>`);
-  // The no-script copy should describe this page, not the homepage
-  html = swap(html, /(<noscript>)[\s\S]*?(<\/noscript>)/,
-    `<h1>${t}</h1><p>${d}</p><p><a href="/">Home</a> | <a href="/our-services/">Our Services</a> | <a href="/contact-us/">Contact Us</a> | <a href="tel:+12103808066">(210) 380-8066</a></p>`);
+  if (SERVICE_PAGES.has(slug)) {
+    const service = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name,
+      serviceType: name,
+      description,
+      url,
+      provider: { '@id': `${SITE}/#organization` },
+      areaServed: { '@type': 'AdministrativeArea', name: 'Bexar County, TX' },
+    });
+    html = html.replace('</head>', () => `<script type="application/ld+json" data-static>${service}</script>\n</head>`);
+  }
+  html = await fill(html, `/${slug}/`);
   mkdirSync(`dist/${slug}`, { recursive: true });
   writeFileSync(`dist/${slug}/index.html`, html);
 }
+
+writeFileSync('dist/index.html', await fill(home, '/'));
 
 writeFileSync('dist/404.html', `<!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -77,3 +105,4 @@ writeFileSync('dist/404.html', `<!doctype html>
 <p><a href="/">Go to the homepage</a> | <a href="/contact-us/">Get a free estimate</a> | <a href="tel:+12103808066">(210) 380-8066</a></p></body></html>
 `);
 console.log(`prerender-head: ${PAGES.length} pages + 404`);
+rmSync('dist-ssr', { recursive: true, force: true });
